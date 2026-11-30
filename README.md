@@ -20,7 +20,7 @@ The screens live in one engine file today, the same code as the claude.ai protot
 
 ## How updates go live
 
-This repository is connected to Vercel. Every change pushed to the `main` branch is built and deployed automatically, usually within a minute or two. Changes are tried first in the claude.ai preview, then pushed here once approved.
+This repository is connected to Vercel. Every change pushed to the `main` branch is built and deployed automatically, usually within a minute or two. Changes are tried first in the claude.ai preview, then pushed here once approved. Repository: DannaWhiting/HelpingJanebeta.
 
 ## Turn on the real AI and Jane's natural voice
 
