@@ -1319,3 +1319,88 @@ h3.goh{margin:18px 0 8px;font-size:17px}
 .pastev>:not(summary){margin-left:16px;margin-right:16px}.pastev>:last-child{margin-bottom:16px}.pastev h3{margin:14px 16px 6px;font-size:16px}
 .pastlist{list-style:none;padding:0;margin:0 16px;display:grid;gap:6px}.pastlist li{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45}.pasttm{color:var(--mut);font-size:13px;white-space:nowrap;padding-top:2px}
 @media(max-width:420px){.pastlist li{grid-template-columns:1fr;gap:0}}
+/* Priority colors (Home) */
+.prio{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.p-urgent{background:#dc2626;color:#fff}.p-high{background:#ea580c;color:#fff}.p-medium{background:#facc15;color:#422006}.p-low{background:#e2e8f0;color:#334155}
+.dlist li.pri-urgent,.dlist li.pri-high,.dlist li.pri-medium,.dlist li.pri-low{border-left:5px solid #cbd5e1;padding-left:10px;border-radius:8px}
+.dlist li.pri-urgent{border-left-color:#dc2626;background:#fef2f2;color:#1f2937}.dlist li.pri-high{border-left-color:#ea580c;background:#fff7ed;color:#1f2937}.dlist li.pri-medium{border-left-color:#eab308;background:#fefce8;color:#1f2937}
+.medurg,.urgcard{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px;padding:16px;border-radius:16px;background:rgb(254 242 242/.8);border:2px solid #dc2626;color:#1f2937}.medurg h2,.urgcard h2{color:#111827;font-weight:800}.medurg .small,.urgcard .small{color:#374151}.btn.medurgbtn,.btn.urgbtn{background:#dc2626;border-color:#dc2626;color:#fff;flex:1 1 220px}
+.urgcard h2{margin:6px 0 2px;font-size:20px}.urgbtns{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 260px}.urgbtns .btn{min-height:52px;font-size:16px;font-weight:700;justify-content:center}.btn.urgbtn:hover{background:#b91c1c;border-color:#b91c1c}
+/* Medication check after the hospital */
+.rwsec{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}.rwsec h3{display:flex;gap:10px;align-items:center;margin:0 0 4px;font-size:18px}
+.rwn{flex:none;width:30px;height:30px;border-radius:50%;background:#1d4ed8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.rwsec.rwsnew{border:2px solid #93c5fd;background:#eff6ff;color:#0f172a}.rwsec.rwsnew .mut{color:#334155}
+.rwsec.rwchk{border:2px solid #dc2626;background:#fef2f2;color:#1f2937}.rwsec.rwchk .rwn{background:#dc2626}
+.rwsec.rwfin{border:2px solid #0f766e}.rwsec.rwfin .rwn{background:#0f766e}
+.rwlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.rwrow{padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}.rwsec.rwsnew .rwrow,.rwsec.rwchk .rwrow{background:#fff;color:#1f2937}.rwname{font-size:16px}.rwrow .small{margin-top:2px}.rwrow .btn.link{padding-left:0}
+.badge.rwotc{background:#e0f2fe;color:#075985}.badge.rwrx{background:#ede9fe;color:#5b21b6}
+.rwadd2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.rwadd2 input,.rwadd2 select{min-height:44px;font-size:16px}.rwadd2 .btn{min-height:44px}@media(max-width:480px){.rwadd2{grid-template-columns:1fr}}
+.rwcalls{display:grid;gap:8px;margin:10px 0}.rwcalls .btn{min-height:52px;justify-content:center;font-size:16px;white-space:normal;text-align:center}
+.rwiss{border-radius:12px;padding:12px;margin-top:10px;background:#fff;border:1px solid #fecaca;color:#1f2937}.rwiss.lv-urgent{border-left:6px solid #dc2626}.rwiss.lv-high{border-left:6px solid #ea580c}.rwiss p{margin:6px 0}
+.rwopts{gap:6px;flex-wrap:wrap}.rwopts .chip{min-height:44px;text-align:left;white-space:normal}
+.btn[aria-disabled=true]{opacity:.6}
+/* Ask Jane routing cards */
+.rtcard{margin-top:8px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #d1d5db;border-left:5px solid #eab308;color:#1f2937}.rtcard.rtlog{border-left-color:#0f766e}.rtcard.rtgone{border-left-color:#9ca3af;color:#6b7280;font-size:14px}
+.rthead{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rthead .prio{margin-left:auto}.rtt{margin:6px 0 4px;font-weight:700;font-size:16px}.rtcard ul{margin:6px 0 0;padding-left:18px}
+.rtwhen{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rtwhen label{font-size:13px;font-weight:600}.rtwhen input{min-height:44px;font-size:16px;width:100%}
+/* Waiting on */
+.waitcard{margin-top:16px}.waitcard .dlist li{align-items:center;gap:8px}
+/* Caregiver Recharge & Support */
+.rch{margin:0 0 18px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#fdf2f8,#eff6ff);border:1px solid #f9a8d4;color:#1f2937}.rchhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.rchhead h2{margin:0}.rchhead p{margin:2px 0 0}
+.rchgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.rchc{background:#fff;color:#1f2937}.rchc h3{display:flex;gap:6px;align-items:center;margin:0 0 6px}
+.jnlform{display:grid;gap:6px;margin:8px 0}.jnlform textarea{font-size:16px;min-height:80px}.jlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.jlist li{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:#faf5ff;border:1px solid #e9d5ff}.jlist .btn.link{justify-self:start;padding-left:0}
+.rchbtns{display:grid;gap:8px}.rchbtns .btn{justify-content:flex-start;min-height:48px}.rchc select{min-height:44px;font-size:16px;width:100%;margin-top:4px}
+.supsec{margin:0 0 18px;padding:10px;border-radius:14px}.supsec.on{outline:3px solid #f472b6;background:#fdf2f8}.supsec h3{display:flex;gap:6px;align-items:center;margin:4px 0 10px}
+/* Medication reconciliation: 3-column layout */
+.dlg.xwide{max-width:1180px;padding:0;overflow:auto}
+.rw3head{position:relative;padding:22px 64px 16px 24px;background:#fdf2f8;border-bottom:1px solid #fbcfe8;color:#0f172a}.rw3head h2{margin:8px 0 4px;font-size:clamp(22px,3vw,30px)}.rw3head p{margin:0}.rw3head .x{position:absolute;top:14px;right:14px}
+.rw3grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1.1fr);align-items:stretch}
+.rw3c{padding:18px 20px;min-width:0}.rw3c h3{margin:0 0 12px;font-size:19px}.rw3c h3 small{font-size:12px;font-weight:500;color:var(--mut)}
+.rw3add{background:#fdf2f8;color:#1f2937;display:flex;flex-direction:column}
+.rw3snap{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rw3big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:76px;padding:10px;border:2px solid #1e3a4c;border-radius:14px;background:#fff;color:#0f2a3a;font-weight:700;cursor:pointer}.rw3big:hover{background:#f0f9ff}
+.rw3man{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:12px;border:0;border-top:1px solid #fbcfe8;border-bottom:1px solid #fbcfe8;background:none;color:#0f2a3a;font-weight:600;font-size:16px;cursor:pointer}
+.rw3add .rwadd2{margin-top:10px}.rw3add .btn.link{align-self:flex-start;padding-left:0}
+.rw3disc{margin-top:auto;padding-top:16px;display:flex;gap:6px;align-items:flex-start;font-size:13px;color:#475569}.rw3disc svg{flex:none;margin-top:2px}
+.rw3list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rw3row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #dbe1e8;box-shadow:0 1px 3px rgb(0 0 0/.06);color:#1f2937}
+.rw3new{background:#fde8e4;border-color:#f3a99c}.rw3tag{flex:none;background:#5eead4;color:#064e3b;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px}
+.rw3nm{flex:1;min-width:0;display:grid;gap:2px}.rw3nm b{font-size:16px}.rw3nm>span{font-size:14px;color:#475569}.rw3nm .prio{justify-self:start;margin-top:2px}.rw3nm>span.prio{color:#fff}
+.rw3off{opacity:.75}.rw3off .rw3nm b{text-decoration:line-through}.rw3rem{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;color:#b91c1c;margin-top:4px}.rw3rem input{width:20px;height:20px}
+.rw3seg{flex:none;display:inline-flex;border-radius:999px;background:#fce7f3;padding:2px}.rw3seg button{border:0;background:none;padding:7px 11px;border-radius:999px;font-weight:600;font-size:13px;color:#9d174d;cursor:pointer;min-height:36px}.rw3seg button[aria-pressed=true]{background:#1e3a4c;color:#fff}.rw3seg button[data-v$="|stop"][aria-pressed=true]{background:#db2777}
+.rw3dis{justify-self:start;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:2px}.rw3dis.ok{background:#dcfce7;color:#166534}.rw3dis.stop{background:#fee2e2;color:#991b1b}.rw3dis.miss{background:#fef3c7;color:#92400e}.rw3leg{display:flex;gap:6px;align-items:center;margin:-4px 0 10px}
+.rw3date{font-size:13px!important;color:#475569}.rw3date.new{color:#9d174d!important;font-weight:700}
+.rw3dt{grid-column:1/-1;font-size:13px;font-weight:600;display:grid;gap:2px}.rw3dt input{min-height:44px;font-size:16px}
+/* Caregiver Cheat Sheet */
+.cheatgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.cheatc{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);display:grid;gap:6px;align-content:start}.cheatc header b{font-size:17px}.cheatc p{margin:0;font-size:15px;line-height:1.45}.cheatc p b{display:inline-flex;gap:4px;align-items:center}
+.cheatstop{background:#fef2f2;border-left:4px solid #dc2626;padding:6px 8px;border-radius:6px;color:#7f1d1d}
+.cheatc footer{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed var(--line);padding-top:6px}.cheatc footer .btn.link{padding:0}
+.cheatprev{border:1px solid var(--line);border-radius:12px;padding:12px;max-height:55vh;overflow:auto;background:var(--card)}#cheatprint h1{font-size:22px;margin:0 0 4px}#cheatprint .cheatc{margin-top:10px;break-inside:avoid}
+.cheatform{display:grid;gap:10px}.cheatform textarea{font-size:16px}
+/* Founder & Developer Ops Dashboard */
+.opswrap{max-width:1180px;margin:24px auto;padding:0 18px 60px;color:var(--ink)}.opshead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}.opshead h1{margin:6px 0 4px}
+.opsnote{display:flex;gap:6px;align-items:center;padding:10px 12px;border-radius:12px;background:#fefce8;border:1px solid #fde68a;color:#713f12;font-size:14px}
+.opsh{font-size:18px;margin:22px 0 10px}.opsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.opscard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:4px}.opscard b{font-size:28px}.opscard span{font-weight:600}.opscard small{color:var(--mut)}.opscard.warn{border-color:#f59e0b;background:#fffbeb;color:#1f2937}
+.opsapi{margin-top:14px}.opsdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}.opsdot.ok{background:#16a34a}.opsdot.bad{background:#dc2626}.opsdot.gray{background:#94a3b8}
+.carefor.opslink{border-style:dashed}.opshead select{width:auto;min-height:44px}
+/* Caregiver Support Hub shortcut + journal lock */
+.t2.t2sage{background:#CFE8D5;color:#1f4d2e}.t2.t2sage .ic{color:#1f4d2e}.t2.t2sage[aria-current=true]{background:#5f9e72;color:#fff}.t2.t2sage[aria-current=true] .ic{color:#fff}
+.jbanner{background:#ecfdf5;border:1px solid #86efac;color:#14532d;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.4;margin:6px 0 10px}
+.jpinf{display:grid;gap:6px;margin:6px 0}.jpinf>label{display:block;font-weight:700;font-size:14px;background:none;border:0;padding:0;box-shadow:none;min-height:0}.jpinf input{flex:0 0 120px;width:120px;font-size:22px;letter-spacing:.3em;text-align:center;min-height:52px;padding:6px}.jpinf .btn{flex:none;min-height:52px}
+.jta{position:relative}.jta textarea{padding-right:56px;width:100%;box-sizing:border-box}.jmic{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;border:0;background:#fce7f3;color:#9d174d;display:grid;place-items:center;cursor:pointer}.jmic.on{background:#dc2626;color:#fff}
+.rtcard.rtask{border-left-color:#9333ea}.rtcard.rtask p{margin:6px 0}
+.rw3key{margin:-4px 0 10px;line-height:1.45}.rw3nostart{font-weight:700;color:#9d174d!important;text-decoration:none}
+/* Record hospital staff */
+.hrecok{display:flex;gap:6px;align-items:flex-start;padding:8px 10px;border-radius:10px;background:#fefce8;border:1px solid #fde68a;color:#713f12;font-size:13px;margin:8px 0}
+.hrecwho{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.hrecwho label{font-size:13px;font-weight:600;display:grid;gap:2px}.hrecwho select,.hrecwho input{min-height:44px;font-size:16px}@media(max-width:480px){.hrecwho{grid-template-columns:1fr}}
+#hrec-t{width:100%;font-size:16px;box-sizing:border-box}.hreclive{display:inline-flex;align-items:center;gap:6px;color:#b91c1c;font-weight:700}.hreclive::before{content:'';width:10px;height:10px;border-radius:50%;background:#dc2626;animation:hrecblink 1s infinite}@keyframes hrecblink{50%{opacity:.25}}
+.hrecsum{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px 12px;margin:8px 0;color:#1f2937}.hrecsum h3{margin:0 0 4px}.hrecsum p{margin:6px 0 2px}
+@media print{body.printcheat *{visibility:hidden}body.printcheat #cheatprint,body.printcheat #cheatprint *{visibility:visible}body.printcheat .scrim,body.printcheat .dlg,body.printcheat .cheatprev{position:static;overflow:visible;max-height:none;border:0;box-shadow:none;background:#fff}body.printcheat #cheatprint{position:absolute;left:0;top:0;width:100%;color:#000}}
+.rw3x{flex:none;border:0;background:none;color:#7f1d1d;cursor:pointer;padding:6px;border-radius:8px}
+.rw3qc{display:flex;flex-direction:column;gap:14px}
+.rw3qbox{background:#fdf1dc;border:1px solid #f3c98b;border-radius:16px;padding:16px;color:#1f2937}.rw3qs{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:10px}.rw3qs li{background:#fff;border-radius:12px;padding:10px 12px;border:1px solid #f3dcb5}.rw3qs li.done{opacity:.7}.rw3qs p{margin:6px 0}
+.rw3call{background:#163a4a;color:#fff;border-color:#163a4a}
+.rw3save{display:grid;gap:6px;justify-items:center}.rw3save .btn.pri{width:100%;background:#163a4a;border-color:#163a4a}
+@media(max-width:860px){.rw3grid{grid-template-columns:1fr}.rw3add .rw3disc{margin-top:14px}}
+@media(max-width:420px){.rw3snap{grid-template-columns:1fr 1fr}.rw3row{flex-wrap:wrap}.rw3seg{margin-left:auto}}
