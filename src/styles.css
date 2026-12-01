@@ -1283,3 +1283,5 @@ h3.goh{margin:18px 0 8px;font-size:17px}
 .cuenums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cuenums span{display:block;font-size:13px;color:var(--mut)}.cuenums b{font-size:22px;font-weight:800;white-space:nowrap}
 @media(max-width:420px){.cuenums{grid-template-columns:1fr}}
 .pendbox{margin-bottom:12px}
+.cuedone{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#ECFDF5;color:#064e3b;border:1px solid #A7F3D0;margin-top:14px}.cuedone b{display:block;font-size:16px}.cuedone .small{display:block;margin-top:2px}
+.gophoto{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:48px;margin-top:6px;color:var(--mut);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:12px}.gophoto:hover{color:var(--ink)}.gophoto:focus-within{outline:3px solid #0f766e;outline-offset:2px}
