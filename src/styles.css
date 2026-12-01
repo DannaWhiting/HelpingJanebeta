@@ -1240,3 +1240,46 @@ body{background-color:#eef1f5!important;background-image:linear-gradient(165deg,
 .janebtn .ic,.janebtn span,.janebtn b,.hcrisis .janebtn .ic{color:#fff!important;stroke:currentColor}
 .crtell.janebtn .janeav{background:#fff!important;color:#d6409f!important}
 .janebtn[disabled]{opacity:.7}
+
+/* Ask Jane: nearby places with big map buttons */
+.places{display:grid;gap:10px;margin-top:12px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.placeh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.placeh b{font-size:17px}
+.placemi{font-weight:700;white-space:nowrap}
+.btn.mapbtn{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:56px;margin-top:10px;font-size:18px;font-weight:700;border-radius:14px;text-decoration:none}
+.btn.mapbtn:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+
+/* Going home: calm teal banner and checklist (between discharge news and home safe) */
+.hban.hgoing{background:#0f766e;border-color:#115e59;color:#fff}.hban.hgoing b{font-size:16px}.hban.hgoing svg{color:#fff}
+.hgoing .gobtn{background:#fff;color:#0f766e;border-color:#fff;font-weight:700}
+h3.goh{margin:18px 0 8px;font-size:17px}
+.gogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btn.gochip{min-height:56px;justify-content:center;text-align:center;font-size:16px;white-space:normal;line-height:1.25}
+.btn.gochip.on{background:#0f766e;border-color:#0f766e;color:#fff}
+.golist{display:grid;gap:6px}
+.gochk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;cursor:pointer}
+.gochk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#0f766e}
+.gochk:has(input:checked){background:var(--sagebg);border-color:var(--sage)}.gochk:has(input:checked) span{text-decoration:line-through;color:var(--mut)}
+.btn.gobig{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:56px;font-size:17px;font-weight:700;border-radius:14px}
+.gofoot{display:grid;gap:8px;margin-top:20px}
+@media(max-width:420px){.gogrid{grid-template-columns:1fr}}
+.hban.hgoing>div{flex:1 1 260px!important}
+.hban.hgoing .btn{flex:1 1 auto;justify-content:center;min-height:44px}
+.dlg .chip[aria-pressed=true]{background:#0f766e;color:#fff;border-color:#0f766e}
+.dlg .chip[data-a=goprov]{min-height:44px;padding-inline:16px;font-size:15px}
+
+/* Face sheet: high-contrast discharge request box (prints sharp on black-and-white hospital printers) */
+.faxbox{border:2px solid #000;border-radius:4px;margin-top:16px;overflow:hidden;color:#000;background:#f3f4f6;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}
+.faxbar{background:#000;color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.02em;padding:8px 12px;font-size:14px;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.faxbody{padding:10px 14px}.faxbody p{margin:6px 0;color:#000;font-size:14px}
+.faxbig{font-size:22px;font-weight:900;white-space:nowrap;color:#000}.faxmail{font-size:16px;font-weight:800;overflow-wrap:anywhere;color:#000}
+.faxlegal{font-size:12px!important}
+.faxtest{display:inline-block;margin-left:8px;background:#fde047;color:#000;border:1.5px solid #000;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:800;text-transform:uppercase;vertical-align:middle;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media print{.faxbox{background:#fff!important;border:2px solid #000!important}.faxbar{background:#000!important;color:#fff!important}.faxbody p,.faxbig,.faxmail{color:#000!important}}
+/* Going home: nurse cue card, records request */
+.cuecard{border:2px solid #0f766e;border-radius:14px;padding:14px;background:var(--card);margin-top:14px}
+.cuehead{display:flex;gap:8px;align-items:center;font-weight:700;font-size:16px;margin:0 0 8px}
+.cuesay{font-size:19px;line-height:1.4;font-weight:600;margin:0 0 10px;padding:10px 12px;background:var(--surf);border-radius:10px}
+.cuenums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cuenums span{display:block;font-size:13px;color:var(--mut)}.cuenums b{font-size:22px;font-weight:800;white-space:nowrap}
+@media(max-width:420px){.cuenums{grid-template-columns:1fr}}
+.pendbox{margin-bottom:12px}
