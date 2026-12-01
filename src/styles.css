@@ -1285,3 +1285,37 @@ h3.goh{margin:18px 0 8px;font-size:17px}
 .pendbox{margin-bottom:12px}
 .cuedone{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#ECFDF5;color:#064e3b;border:1px solid #A7F3D0;margin-top:14px}.cuedone b{display:block;font-size:16px}.cuedone .small{display:block;margin-top:2px}
 .gophoto{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:48px;margin-top:6px;color:var(--mut);font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:12px}.gophoto:hover{color:var(--ink)}.gophoto:focus-within{outline:3px solid #0f766e;outline-offset:2px}
+/* Prescriptions & Orders */
+.rxf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.rxf .chip{min-height:40px;padding-inline:14px}.rxf .chip[aria-pressed=true]{background:#0f766e;color:#fff;border-color:#0f766e}
+.rxlist{margin-top:4px}.rxrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px}.rxmain{flex:1 1 200px;min-width:0}.rxbtns{flex-wrap:wrap}
+.rxrev{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--surf)}
+.rxdoc{display:block;max-width:100%;max-height:60vh;margin:0 auto;border:1px solid var(--line);border-radius:10px}
+.rxslip{border:1px solid #cbd5e1;border-radius:10px;padding:14px 16px;background:#fff;color:#111;font-size:15px;box-shadow:0 2px 8px rgb(0 0 0/.06)}.rxslip p{margin:4px 0;color:#111}.rxsliph{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #e2e8f0;padding-bottom:6px;margin-bottom:8px}.rxbig{font-size:20px;font-weight:800}
+/* Banking unlock bar */
+.acunlock{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 0;padding:12px 14px;border-radius:12px;background:var(--surf);border:1px dashed var(--line)}
+/* Prescriptions & Orders: care team sharing */
+.rxshare{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:4px}
+/* Going home: coral box 1, inputs, completion check, red counter badge */
+.cuecard.box1{background:#ffe4e6;border-color:#fda4af;color:#3f0d16}.cuecard.box1 .cuesay{background:#fff}.cuecard.box1 .cuenums span,.cuecard.box1 .small{color:#6b3340}.cuecard.box1 .cuedone{margin-top:6px}
+.gonum{font-size:18px;font-weight:800;margin:0 0 8px;color:#3f0d16}
+.goins{display:grid;gap:10px}.goin{display:grid;gap:6px;font-weight:600;font-size:16px}.goin input,.goin textarea{font-size:16px;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:400;width:100%;font-family:inherit}
+.gonote{margin:-2px 0 6px;text-align:center;font-size:13px;color:var(--mut)}
+.gocheck{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:14px;border-radius:14px;background:#fff7ed;border:2px solid #fdba74;color:#431407}.gocheck ul{margin:6px 0 0;padding-left:20px}
+.btn.gopill{position:relative;overflow:visible}.gobadge{position:absolute;top:-8px;right:-8px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#dc2626;color:#fff;font-size:12px;font-weight:700;line-height:22px;text-align:center;box-shadow:0 0 0 2px #fff}
+/* Step-down care banner (rehab / skilled nursing / swing bed) */
+.hban.hstep{background:#f9a8b4;border-color:#e86a80;color:#4c0519}.hban.hstep b{font-size:16px}.hban.hstep svg{color:#4c0519}.hban.hstep>div{flex:1 1 260px!important}
+.hstep .stepbtn{background:#fff;color:#9f1239;border-color:#fff;font-weight:700}
+/* Going home: Submit */
+.btn.gosubmit{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;min-height:52px;margin-top:12px;background:#1d4ed8;border-color:#1d4ed8;color:#fff;font-size:17px;font-weight:700;border-radius:14px}.btn.gosubmit:hover{background:#1e40af}
+/* Before a crisis: POA checkpoint + action card + guides */
+.poack{border:2px solid #1d4ed8;border-radius:16px;padding:16px;background:var(--card);margin-top:10px}.poack p{font-size:16px;line-height:1.5}
+.poadocs{margin:10px 0 0;padding-left:22px;display:grid;gap:10px}.poadocs li span{display:block;font-size:15px;color:var(--mut)}.poadocs .lglink{font-weight:700}
+.poacard{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px;padding:16px;border-radius:16px;background:#fff7ed;border:2px solid #f97316;color:#431407}.poacard .small{color:#7c2d12}
+.advnote{display:flex;gap:8px;align-items:flex-start;margin:10px 0 12px;padding:10px 12px;border-radius:10px;background:#fef3c7;color:#422006;border:1px solid #fcd34d;font-size:14px}
+.advbody h3{margin:16px 0 6px}.advbody p,.advbody li{font-size:16px;line-height:1.55}.advbody ul{padding-left:20px;display:grid;gap:6px}
+.advlist{display:grid;gap:8px}.advitem{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.advitem:hover{border-color:#1d4ed8}.advitem>span:nth-child(2){flex:1}.advn{flex:none;width:32px;height:32px;border-radius:50%;background:#1d4ed8;color:#fff;display:grid;place-items:center;font-weight:800}
+/* Past hospital & ER visits */
+.pastev{margin-bottom:12px;padding:0}.pastev>summary{display:flex;gap:10px;align-items:center;padding:16px;cursor:pointer;list-style:none;min-height:56px}.pastev>summary::-webkit-details-marker{display:none}.pastev[open]>summary .ic{transform:rotate(90deg)}.pastev>summary .ic{transition:transform .15s}
+.pastev>:not(summary){margin-left:16px;margin-right:16px}.pastev>:last-child{margin-bottom:16px}.pastev h3{margin:14px 16px 6px;font-size:16px}
+.pastlist{list-style:none;padding:0;margin:0 16px;display:grid;gap:6px}.pastlist li{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45}.pasttm{color:var(--mut);font-size:13px;white-space:nowrap;padding-top:2px}
+@media(max-width:420px){.pastlist li{grid-template-columns:1fr;gap:0}}
