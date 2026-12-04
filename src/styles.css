@@ -667,7 +667,7 @@ body{background-color:light-dark(#3a3fb0,#0f1640);background-image:linear-gradie
 .pfood svg{flex:none;color:#e8553d}
 @media(min-width:901px){.topnav{display:flex;flex-wrap:wrap;justify-content:center}.topnav .tn{flex:0 0 calc((100% - 50px)/6)}}
 .helpdock{position:sticky;top:-18px;z-index:4;display:grid;gap:6px;justify-items:center;background:var(--p-bg);margin:-18px -20px 12px;padding:14px 20px 10px;border-bottom:1px solid var(--p-soft,#eee)}
-.needhelp{width:100%;border:0;border-radius:20px;background:#C85A32;color:#fff;font-size:24px;font-weight:800;padding:16px;display:flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 6px 18px rgb(200 90 50/.35)}
+.needhelp{width:100%;border:0;border-radius:20px;background:#dc2626;color:#fff;font-size:24px;font-weight:800;padding:16px;display:flex;gap:10px;align-items:center;justify-content:center;box-shadow:0 6px 18px rgb(220 38 38/.4)}
 .helpvoice{border:1px dashed #C85A32;background:var(--p-bg);color:#9c4223;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;display:flex;gap:6px;align-items:center}
 .helpov{position:absolute;inset:5px;border-radius:22px;background:#fff4ec;color:#3b1d12;z-index:8;padding:26px 18px 18px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
 .helpbig{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
@@ -677,7 +677,7 @@ body{background-color:light-dark(#3a3fb0,#0f1640);background-image:linear-gradie
 .helpcount b{font-size:28px;color:#C85A32}
 .helpbar{height:10px;border-radius:99px;background:#f3d6c8;overflow:hidden}.helpbar i{display:block;height:100%;background:#C85A32;transition:width 1s linear}
 .helpyes,.helpok{border:0;border-radius:20px;font-size:23px;font-weight:800;padding:20px 12px}
-.helpyes{background:#C85A32;color:#fff}.helpok{background:#fff;color:#3b1d12;border:2px solid #e6c3b2}
+.helpyes{background:#dc2626;color:#fff}.helpok{background:#fff;color:#3b1d12;border:2px solid #e6c3b2}
 .urgent{position:sticky;top:0;z-index:30;margin:12px auto 0;max-width:1120px;width:calc(100% - 32px);background:#fff;border:3px solid #C85A32;border-radius:20px;padding:16px 18px;box-shadow:0 12px 34px rgb(120 30 10/.35);animation:urgpulse 1.6s ease-in-out infinite}
 @keyframes urgpulse{50%{box-shadow:0 12px 40px rgb(200 90 50/.6)}}
 @media(prefers-reduced-motion:reduce){.urgent{animation:none}}
@@ -1404,3 +1404,89 @@ h3.goh{margin:18px 0 8px;font-size:17px}
 .rw3save{display:grid;gap:6px;justify-items:center}.rw3save .btn.pri{width:100%;background:#163a4a;border-color:#163a4a}
 @media(max-width:860px){.rw3grid{grid-template-columns:1fr}.rw3add .rw3disc{margin-top:14px}}
 @media(max-width:420px){.rw3snap{grid-template-columns:1fr 1fr}.rw3row{flex-wrap:wrap}.rw3seg{margin-left:auto}}
+
+/* "Jane, help!" urgent alert: bright yellow, emergency-red buttons, black All safe (Dec 3) */
+.urgent.urgjh{background:#ffe500;border:4px solid #dc2626;color:#111;box-shadow:0 12px 34px rgb(220 38 38/.4);animation:jhpulse 1.6s ease-in-out infinite}
+@keyframes jhpulse{50%{box-shadow:0 12px 44px rgb(220 38 38/.75)}}
+@media(prefers-reduced-motion:reduce){.urgent.urgjh{animation:none}}
+.urgjh .urgtxt,.urgjh .urgtxt b{color:#7f1d1d}.urgjh .urgtxt b{font-size:23px}.urgjh .urgtxt span{color:#1f1300;font-weight:600}
+.urgjh .jhbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.btn.jhred{background:#dc2626;border-color:#dc2626;color:#fff;font-weight:800;justify-content:center;text-align:center}
+.btn.jhred:hover{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.urgjh .jhbtns .btn{min-height:56px;font-size:16px}
+.btn.jhsafe{background:#111;border-color:#111;color:#fff;font-weight:800;justify-content:center}
+.btn.jhsafe:hover{background:#333;border-color:#333;color:#fff}
+.urgjh .jhsafe{width:100%;min-height:58px;font-size:19px;margin-top:12px}
+@media(max-width:700px){.urgjh .jhbtns{grid-template-columns:minmax(0,1fr)}}
+/* PCP visit: appointments already on the calendar */
+.pcphave{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surf)}
+.pcphave .list{margin-top:8px}
+/* Send food: diet guardrails + plan meal benefit */
+.dietbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff7ed;border:2px solid #ea580c;color:#431407}
+.dietbar>b{display:inline-flex;align-items:center;gap:6px;color:#9a3412}
+.dietbar .small{flex-basis:100%;color:#7c2d12}
+.diettag{display:inline-block;padding:4px 12px;border-radius:999px;background:#ea580c;color:#fff;font-weight:800;font-size:15px}
+.mealben{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 16px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.mealben.on{background:#0f766e;border-color:#0f766e;color:#fff}.mealben.on .small{color:#e6fffb}
+.mealben.on .btn.pri{background:#fff;color:#0f766e;border-color:#fff}
+.mealben b{font-size:17px}
+.dietpick{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 14px}.dietpick legend{font-weight:600;font-size:14px;margin-bottom:6px}
+/* Dec 3 (2): urgent alert — three compact red buttons on one line */
+.urgjh .jhbtns{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.urgjh .jhbtns .btn{min-height:60px;font-size:15px;line-height:1.15;padding:8px 10px;gap:6px}
+.urgjh .jhbtns .btn span{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.urgjh .jhbtns .btn small{font-size:12px;font-weight:600;opacity:.92}
+@media(max-width:700px){.urgjh .jhbtns{grid-template-columns:repeat(3,minmax(0,1fr))}.urgjh .jhbtns .btn{flex-direction:column;font-size:13px;padding:8px 4px;min-height:70px}.urgjh .jhbtns .btn span{align-items:center;text-align:center}.urgjh .jhbtns .btn small{font-size:11px}}
+/* Room safety check (drop-in) */
+.dropstat{position:absolute;left:12px;bottom:10px;font-size:13px;display:inline-flex;align-items:center;gap:4px;background:rgb(0 0 0/.35);padding:3px 10px;border-radius:999px}
+.dropctl{gap:8px;flex-wrap:wrap}
+/* ER "Tell Jane" popup */
+.erjtools{display:flex;justify-content:flex-end;margin-top:6px}
+.erjmute{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.erjmute.on{background:#1e1b4b;color:#fff;border-color:#1e1b4b}
+.erjbox{display:flex;gap:10px;align-items:stretch;margin-top:12px}
+.erjta{position:relative;flex:1}.erjta textarea{width:100%;font-size:17px;padding-right:56px;min-height:96px}
+.erjbox .erjmic{position:absolute;right:8px;bottom:8px;width:42px;height:42px;border-radius:50%;border:0;background:#1E1B4B;color:#fff;display:grid;place-items:center;cursor:pointer}
+.erjbox .erjmic.on{background:#dc2626;animation:pulse 1.2s infinite}
+.erjbtns{display:flex;gap:8px;align-items:stretch}
+.erjbtns .btn{justify-content:center;font-weight:700}
+.erjbtns .erjtell{min-width:120px;font-size:17px}
+.erjface{background:var(--card)}
+@media(max-width:640px){.erjbox{flex-direction:column}.erjbtns .btn{flex:1;min-height:50px}}
+.erjlinks{justify-content:space-between;gap:4px 10px;margin-top:8px;flex-wrap:wrap}
+.erjover{color:#b91c1c!important;font-weight:700}
+.erjlog{margin-top:10px;max-height:118px;overflow-y:auto;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surf);font-size:14px;line-height:1.4}
+.erjlog p{margin:0 0 8px}.erjlog p:last-child{margin:0}.erjlog p.j b{color:#be185d}
+.erjstand{margin-top:12px;padding:12px 14px;border-radius:14px;background:#fef9c3;border:2px solid #ca8a04;color:#422006}
+.erjpick{margin-top:12px;display:grid;gap:8px}
+.erjhpick{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:12px 14px;border-radius:14px;border:2px solid #0f766e;background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.erjhpick:hover{background:#f0fdfa}.erjhpick span{display:flex;flex-direction:column}.erjhpick small{color:var(--mut);font-size:14px}
+/* ER popup: text box full width, buttons underneath (face sheet left of Tell Jane) */
+.erjbox{flex-direction:column}
+.erjbtns{justify-content:flex-end}.erjbtns .erjtell{min-width:160px;min-height:52px}
+@media(max-width:700px){.urgjh .jhbtns .btn{border-radius:16px}}
+/* Family text thread: To: picker + voice (Dec 3) */
+.thform{display:grid;gap:6px;margin-top:8px}
+.thto{display:flex;align-items:center;gap:8px;font-weight:600}.thto select{width:auto;padding:6px 10px}
+.throw{display:flex;gap:6px;align-items:center}.throw input{flex:1}
+.thmic{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#1E1B4B;color:#fff;display:grid;place-items:center;cursor:pointer}
+.thmic.on{background:#dc2626;animation:pulse 1.2s infinite}
+.erjfam{background:#ecfeff;border-color:#0f766e;color:var(--ink)}
+.erjdraft{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid #0f766e;background:#f0fdfa}
+.erjdraft textarea{margin-top:6px;font-size:16px}
+/* ER popup: mic to the left of the box, Tell Jane inside the box (Dec 3, 6:10 PM) */
+.erjrow2{display:flex;gap:8px;align-items:center}
+.erjbox .erjrow2>.erjmic{position:static;flex:none;width:48px;height:48px}
+.erjta textarea{padding-right:132px;padding-bottom:12px}
+.erjta .erjtell{position:absolute;right:8px;bottom:8px;min-width:0;min-height:44px;padding:8px 14px;font-size:16px}
+@media(max-width:640px){.erjta textarea{padding-right:12px;padding-bottom:60px}.erjbtns .btn{flex:0 1 auto}}
+.btn.erjhere{background:#ffe500;border-color:#e0c800;color:#111;font-weight:800}
+.btn.erjhere:hover{background:#ffd900;color:#111}
+/* Mom's card details (Medicare / ID) shown from Jane */
+.dcard{margin-top:10px;border:2px solid #1d4ed8;border-radius:16px;padding:12px 16px;background:var(--card)}
+.dcrow{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:17px}
+.dcrow:last-child{border-bottom:0}.dcrow span{color:var(--mut)}.dcrow b{text-align:right;letter-spacing:.02em}
+/* "I just want to make sure I got this right" (texts with exact details) */
+.erjconfirm{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid #ca8a04;background:#fefce8;color:#422006}
+.erjconfirm textarea{margin:8px 0 6px;font-size:16px;background:#fff;color:#111}
+.erjconfirm #erj-cd{font-weight:700;margin:0 0 8px}
