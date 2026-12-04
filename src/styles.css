@@ -1503,3 +1503,21 @@ h3.goh{margin:18px 0 8px;font-size:17px}
 .nscript{margin-top:10px;padding:14px;border-radius:14px;background:var(--surf);font-size:17px;line-height:1.55}
 .hipaanote{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff7ed;border:2px solid #ea580c;color:#431407}
 .hipaaok{margin:0 0 12px;color:var(--sage)}
+
+/* Doctor & nurse recordings (Dec 3) */
+.crrecs{margin-top:14px;scroll-margin-top:90px}
+.crrecl{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.crrecl li{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;background:#fff}
+.crrecl li.recnew{border:2px solid #ec78b9;background:#fdf2f8}
+.recwho{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.recsum p,.recfull p{white-space:pre-line;margin:4px 0 0}
+.recsum{margin-top:6px}
+.recfull{margin-top:6px}
+.recfull summary{cursor:pointer;font-weight:600;color:#0f766e}
+.recauds{margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4}
+.recaud{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:6px 0}
+.recaud b{display:inline-flex;align-items:center;gap:4px;color:#0f766e}
+.recaud audio{height:36px;flex:1;min-width:220px;max-width:420px}
+.crupd li{flex-wrap:wrap}
+.crwhat{flex-basis:100%;margin:6px 0 0;color:#166534}
+.erjreply+.places,.erjbox .places{margin-top:10px}
