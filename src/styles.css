@@ -1490,3 +1490,16 @@ h3.goh{margin:18px 0 8px;font-size:17px}
 .erjconfirm{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid #ca8a04;background:#fefce8;color:#422006}
 .erjconfirm textarea{margin:8px 0 6px;font-size:16px;background:#fff;color:#111}
 .erjconfirm #erj-cd{font-weight:700;margin:0 0 8px}
+/* Remote mode: where are you, nurse page, remote checklist, HIPAA note (Dec 3) */
+.wherebar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.wherebar>span{flex-basis:100%}
+.remotebox{margin-top:12px;padding:12px 14px;border-radius:14px;border:2px solid #1d4ed8;background:#eff6ff;color:#172554}
+.remotebox ul{list-style:none;padding:0;margin:8px 0}.remotebox li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:5px 0;border-bottom:1px solid #dbeafe}
+.remotebox li:last-child{border-bottom:0}.remx{display:inline-flex;gap:6px;flex-wrap:wrap}
+.nursepg{border:3px solid #1d4ed8;border-radius:20px;overflow:hidden;background:#fff;color:#111}
+.nursetop{background:#ffe500;color:#111;padding:14px 16px;font-size:20px;display:flex;gap:10px;align-items:center}
+.nursebody{padding:14px 16px}.nursebody h2{font-size:22px;margin-bottom:6px}.nursebody p{font-size:17px;line-height:1.5}
+.btn.nbig{width:100%;justify-content:center;min-height:56px;font-size:18px;margin:12px 0}
+.nfax{border:2px dashed #0f766e;border-radius:14px;padding:10px 12px;background:#f0fdfa}.nfaxrow{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:18px;margin:6px 0}
+.nscript{margin-top:10px;padding:14px;border-radius:14px;background:var(--surf);font-size:17px;line-height:1.55}
+.hipaanote{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff7ed;border:2px solid #ea580c;color:#431407}
+.hipaaok{margin:0 0 12px;color:var(--sage)}
