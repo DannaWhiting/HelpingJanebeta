@@ -60,11 +60,19 @@ export default async function handler(req, res) {
   if (!key) return res.status(503).json({ error: 'OPENAI_API_KEY is not set in Vercel' });
   if (!sameOrigin(req)) return res.status(403).json({ error: 'Forbidden' });
 
-  let audio;
+  let audio = null;
   try {
-    audio = await readBody(req, 12 * 1024 * 1024);
-  } catch {
-    return res.status(413).json({ error: 'Recording too long' });
+    // Vercel may have already read the body (Buffer for application/octet-stream).
+    const b = req.body;
+    if (Buffer.isBuffer(b)) audio = b;
+    else if (b instanceof Uint8Array) audio = Buffer.from(b);
+  } catch {}
+  if (!audio || !audio.length) {
+    try {
+      audio = await readBody(req, 12 * 1024 * 1024);
+    } catch {
+      return res.status(413).json({ error: 'Recording too long' });
+    }
   }
   if (!audio.length) return res.status(400).json({ error: 'No sound' });
   const type = String(req.headers['x-audio-type'] || 'audio/webm').split(';')[0];
@@ -81,6 +89,6 @@ export default async function handler(req, res) {
     }
     return res.status(200).json({ text });
   } catch (e) {
-    return res.status(502).json({ error: 'Could not reach the transcription service' });
+    return res.status(502).json({ error: 'Transcription failed: ' + String(e.message || e).slice(0, 200) });
   }
 }

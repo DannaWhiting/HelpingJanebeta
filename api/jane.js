@@ -41,7 +41,7 @@ export default async function handler(req, res) {
     max_tokens: quick ? 500 : 1500,
     messages,
   };
-  if (Array.isArray(tools) && tools.length) payload.tools = tools.slice(0, 20);
+  if (Array.isArray(tools) && tools.length) payload.tools = tools.slice(0, 32);
 
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
