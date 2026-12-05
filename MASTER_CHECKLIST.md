@@ -33,6 +33,7 @@
 - [ ] **Cloud sync & Row-Level Security (RLS):** Move all data out of browser `localStorage` into Postgres; lock journal entries so **only the author can read them** (with journal PIN resets tied to the Primary Admin's account); restrict CNA and Care Navigator access; keep Mom's screen isolated.
 - [ ] **Encrypted storage & expiring secure links:** Store vault docs, Medical POAs, discharge photos, pharmacy label photos, and faxes securely; generate real expiring links for the **10-Second ER Face Sheet** and **Mom's Nurse Page** *(auto-expire after 4 hours, 3 views, or when the visit ends)*.
 - [ ] **Clinical & care data:** Medication reconciliation history *(who answered what, when)*, server-side OpenFDA drug label reading *(fixing browser CORS + `gpt-4o-mini-tts` migration plan before Jan 6, 2027)*, Jane's List real listings/reviews + live calendar subscription link, and Chatty Jane transcripts/monthly reports.
+- [ ] **Real insurance plan lookup:** The card upload, "We will look up her plan…" step and benefits card are built with sample data. Hook up AI reading of the real card photo and a plan-data source (the plan's Summary of Benefits / CMS plan benefit data) so rides, meals, OTC allowance, copays and dental/vision/hearing fill in from her actual plan.
 - [ ] **Server-side legal & ops logs:** Store Terms acceptance *(timestamp, version, user ID, IP)* and Safety Acknowledgments *(home visits, gate/door codes)* on the server; upgrade `/ops` dashboard from an access code to a `platform_admins` table with live family totals.
 - [ ] **Safeguards:** Automated backups, user **"Export / Delete My Data"** controls, API keys stored strictly in Vercel, and signed **Supabase HIPAA BAA**.
 
@@ -44,13 +45,22 @@
 - [ ] **Inbound/Outbound Fax (`Phaxio` or `Sinch` on `XXX-329-5263` / `FAX-JANE`):**
   - Inbound (`/api/inbound-fax`, `/api/inbound-discharge`) matched by Family Code (unmatched routed to `"Needs Matching"`), filed to Vault + Prescriptions & Orders, triggering urgent med check & `/ops` counts, plus instant text to Sarah.
   - Outbound records request + Mom's signed HIPAA release to hospital medical records, plus real **"Instant eFax to ER"** from the face sheet *(keep `"Send a test fax"` behind `TEST_TOOLS=on` and disable at launch)*.
+- [ ] **Book Uber and Lyft rides inside the app (no leaving Helping Jane):** Apply to Uber Health (dashboard + API, signs HIPAA BAAs) and Lyft Healthcare / Lyft Concierge API. Both let an organization book, schedule and track rides for someone who has no app or smartphone, including door-to-door / Lyft Assisted and wheelchair options. Wire the existing "Book Uber Health / Lyft Concierge for Mom" buttons to the real APIs; decide how fares are paid (family's card on file vs. invoice) and add receipts to the expense ledger. Uber senior accounts / Lyft Silver invites can only be sent from inside the Uber or Lyft apps, so the app can only link out for those.
 - [ ] **Resend transactional email:** Journal PIN reset codes and secure email delivery of the 10-Second ER Face Sheet *(carrying expiring links only, never raw PHI in email bodies)*.
+- [ ] **"Contact us" → support@helpingjane.com** *(built Dec 5, `api/contact.js`; until set up, the form opens the person's email app addressed to support@helpingjane.com)*:
+  1. Make sure the support@helpingjane.com inbox exists and someone checks it.
+  2. Create a Resend account (resend.com).
+  3. Resend → Domains → add `helpingjane.com`; add the DNS records it shows (SPF/DKIM) at the domain registrar; wait for "Verified".
+  4. Resend → API Keys → create a key with Sending access.
+  5. Vercel → Settings → Environment Variables → add `RESEND_API_KEY` (Production + Preview). Optional: `CONTACT_TO` (default support@helpingjane.com), `CONTACT_FROM` (default `Helping Jane <noreply@helpingjane.com>`).
+  6. Redeploy, then test: bottom menu → Contact us → Send. It should say "Sent. Thank you!" and arrive at support@helpingjane.com.
 
 ---
 
 ## Phase 4: Keys, Hardware & Native Mobile App *(Post-Supabase)*
-- [ ] **Vercel environment keys:** Confirm `ANTHROPIC_API_KEY` *(required so ER window runs on AI)*, `GOOGLE_MAPS_API_KEY` *(real hospital lookups)*, `OPS_ACCESS_CODE`, `OPS_SESSION_SECRET`, and optional `OPENFDA_API_KEY`.
+- [ ] **Vercel environment keys:** Confirm `ANTHROPIC_API_KEY` *(required so ER window runs on AI)*, `GOOGLE_MAPS_API_KEY` *(real hospital lookups)*, `OPS_ACCESS_CODE`, `OPS_SESSION_SECRET`, `RESEND_API_KEY` *(Contact us email)*, and optional `OPENFDA_API_KEY`.
 - [ ] **Native iPhone & Android App:** Package web app into an installable mobile shell; add Siri / Google Assistant shortcut (`"Hey Siri, tell Jane..."`), on-device **"Hey Jane"** wake-word listening with battery/privacy controls, native push notifications, opt-in background ER location, and Mom's lock-screen nurse page + `"Jane, help!"` voice trigger.
+- [ ] **Connect the admin's own calendar (read-only, private to her):** The setup step and gray "Your calendar" events are built (demo events in the preview). Real connection: Google Calendar sign-in (read-only calendar permission; needs Google app verification), Microsoft/Outlook sign-in (read-only calendar permission), and iPhone calendar through the phone app's "Allow calendar access" prompt (or an iCloud calendar link as a stopgap). Store the connection securely in Supabase; never write to or delete from her calendar.
 - [ ] **View Mom's Room (Two-Way Video):** Connect real WebRTC two-way video/audio with the Jane home tablet.
 - [ ] *(Deferred)* **Stripe subscription billing** *(held until pricing tiers are finalized)*.
 

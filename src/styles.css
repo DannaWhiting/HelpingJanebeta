@@ -2370,3 +2370,37 @@ html[data-look=calm] .chdr .cbrand span{margin-top:12px;font-size:19px;text-alig
 html[data-look=calm] .chdr .hdr-r{position:absolute;top:12px;right:max(4vw,14px)}
 }
 @media(max-width:380px){html[data-look=calm] .chdr .cbrand img{width:76px!important;height:76px!important}html[data-look=calm] .chdr .erbtn{padding:8px 12px!important;font-size:14px!important}}
+
+html[data-look=calm] .chdr .cbrand img.cbname{width:230px!important;height:auto!important;max-width:78vw;margin-top:8px;background:#FBF2DE!important;border-radius:14px!important;padding:6px 14px;box-sizing:content-box}
+.fcquick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}.fcquick .chip{min-height:38px}
+.fcadm{font-style:normal;font-size:11px;font-weight:800;background:#2E6B5A;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px}
+html[data-look=calm] .fcquick .chip[aria-pressed=true]{background:#2E6B5A!important;color:#fff!important;border-color:#2E6B5A!important}
+html[data-look=calm] .fcquick .chip[aria-pressed=true] .fcadm{background:#fff;color:#2E6B5A}
+.fcwarn{background:#FFF4CC;border:2px solid #E0B43A;border-radius:14px;padding:12px 14px;margin:10px 0 4px}
+
+.fcqrow{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:thin}.fcqrow>*{flex:0 0 auto}
+
+.fcqlab{flex-basis:100%}
+
+/* Dec 5 round 3: header grouped on every width, site footer menu, FAQ, Contact us */
+@media(min-width:901px){
+html[data-look=calm] .chdr{position:relative;flex-direction:column;align-items:center;padding-top:16px}
+html[data-look=calm] .chdr .cbrand{flex-direction:column;align-items:center;gap:0;text-align:center;width:100%}
+html[data-look=calm] .chdr .cbrand img{width:120px!important;height:120px!important}
+html[data-look=calm] .chdr .cbname{display:block}
+html[data-look=calm] .chdr .cbrand img.cbname{width:300px!important;height:auto!important;margin-top:10px;background:#FBF2DE!important;border-radius:16px!important;padding:8px 18px;box-sizing:content-box}
+html[data-look=calm] .chdr .cbtag{display:block;margin-top:6px;font-style:normal;font-size:17px;font-weight:600;color:#D4ECDF}
+html[data-look=calm] .chdr .hdr-r{position:absolute;top:16px;right:max(4vw,16px)}
+}
+html[data-look=calm] .chdr .cbrand span{margin-top:22px!important;font-size:24px!important;letter-spacing:.01em}
+@media(max-width:900px){html[data-look=calm] .chdr .cbrand span{margin-top:18px!important;font-size:21px!important}}
+.sitefoot{margin:18px 0 0;padding:14px 12px 4px;text-align:center}
+.sitefoot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px}
+.sitefoot nav button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid rgb(255 255 255/.35);background:rgb(255 255 255/.08);color:#FBF2DE;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.sitefoot nav button:hover{background:rgb(255 255 255/.18)}
+.sitefoot p{margin:12px 0 0;font-size:13px;color:#D4ECDF}
+html[data-look=classic] .sitefoot nav button{color:#1F2933;border-color:#d0d5dd;background:#fff}html[data-look=classic] .sitefoot p{color:#555}
+.faqlist{display:grid;gap:8px;margin-top:10px}.faqlist details{background:#E1ECDC;border-radius:12px;padding:10px 14px}.faqlist summary{font-weight:800;cursor:pointer;font-size:16px}.faqlist p{margin:8px 0 2px;font-size:15px;line-height:1.5}
+.contacter{background:#FFF4CC;border-radius:12px;padding:8px 12px}
+
+@media(min-width:901px){html[data-look=calm] .chdr .cbrand img.cbname{width:144px!important;padding:5px 12px;border-radius:10px!important}}
