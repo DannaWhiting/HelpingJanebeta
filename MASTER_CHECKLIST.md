@@ -55,6 +55,22 @@
   5. Vercel → Settings → Environment Variables → add `RESEND_API_KEY` (Production + Preview). Optional: `CONTACT_TO` (default support@helpingjane.com), `CONTACT_FROM` (default `Helping Jane <noreply@helpingjane.com>`).
   6. Redeploy, then test: bottom menu → Contact us → Send. It should say "Sent. Thank you!" and arrive at support@helpingjane.com.
 
+- [ ] **Real supplies & grocery ordering** *(screens built Dec 5: Supplies & groceries page, running low, "Waiting for your OK", Jane orders by voice/chat, tracking + history; `api/orders.js` stub)*:
+  1. **Supplies shipped to the parent** (Depends/briefs, chucks, wipes, gloves, test strips, shakes from Amazon, Walmart, Target, CVS, Walgreens): sign up with a buyer-side checkout partner such as **Rye Universal Checkout** (or Zinc) so orders are placed inside the app. Note: Amazon orders go through the partner's Amazon account, not Mom's personal Amazon login; Walmart's own APIs are seller-only.
+  2. **Payment:** Stripe to save the family's card (or Mom's account card) securely; the app never stores card numbers.
+  3. **Groceries delivered:** Instacart Partner API *(optional, Instacart approval required; Danna prefers not to default to it)* and/or local stores' own delivery/curbside: Jane emails or texts the approved list to the store (needs Resend/Twilio) and tracks it.
+  4. **Store finder:** live results already use `GOOGLE_MAPS_API_KEY` (Places) by ZIP or address.
+  5. **Tracking:** partner webhooks → Supabase → order status in the app (Placed / Shipped / Out for delivery / Delivered) + text/push "Delivered".
+  6. Vercel: `ORDER_PARTNER` + `ORDER_API_KEY`, then finish `api/orders.js`. Keep the one-tap admin approval before every order.
+- [ ] **Families' OWN store accounts (built Dec 5 in the preview; preferred over the checkout partner for Amazon):**
+  1. **Amazon Associates (one account for Helping Jane, not per family):** sign up at affiliate-program.amazon.com, then add `AMAZON_ASSOCIATE_TAG` in Vercel. The "Add to my Amazon cart" button already works without it (`api/shop.js`); the tag adds attribution/commission.
+  2. **Short share links:** `api/shop.js?resolve=` turns a.co / amzn.to / walmrt.us links into full product links on the live site (test with a real Amazon app share link).
+  3. **Forward Amazon/Walmart order emails to Jane** (needs the inbound email service planned for discharge papers): Jane reads each order's items + product links (fills in links automatically), logs the order and marks it shipped/delivered. One-time auto-forward rule set up by the family.
+  4. **Amazon product search (Creators API):** lets Jane find products by name or from a package photo ("Depends size M" → pictures to tap). Requires an approved Associates account with at least 10 qualifying sales in the last 30 days; turn on once families are ordering through the cart button.
+  5. **"Helping Jane" Alexa skill:** "Alexa, ask Helping Jane to add Mom's order to my cart" using Alexa Shopping Actions (AddToShoppingCart / BuyShoppingProducts) with account linking to Helping Jane. Needs Amazon skill certification. (Alexa shopping-list access for outside apps ended July 1, 2024.)
+  6. **Walgreens Add to Cart API** (official; add products to the family's Walgreens.com cart, then hand off to checkout). **Walmart:** confirm whether the Walmart affiliate program (Impact) supports multi-item cart links; today each item opens its Walmart product page.
+  7. **Rides:** "Open Uber / Open Lyft" buttons pre-fill pickup and drop-off. Live map spots come from `GOOGLE_MAPS_API_KEY`. Optional: register Uber/Lyft developer client IDs. Test the Lyft button on a phone with the Lyft app installed.
+
 ---
 
 ## Phase 4: Keys, Hardware & Native Mobile App *(Post-Supabase)*
