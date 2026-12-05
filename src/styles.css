@@ -2322,3 +2322,8 @@ input[data-pin]{-webkit-text-security:disc;text-security:disc;letter-spacing:.3e
 .sufull{gap:10px!important}
 .suwelmark{width:min(100%,28vh,220px)!important;width:min(100%,28dvh,220px)!important;margin:0 auto 4px!important}
 .sufcol{flex:1 1 280px;max-width:460px;display:flex}.sufcol>.sufeat{flex:1;width:100%;max-width:none}
+
+.jcheck{background:#EFA2AF;color:#4A1626;border-radius:22px;padding:16px;margin:10px 0 14px;text-align:left}
+.jcheck p{font-size:20px;line-height:1.4;margin:0 0 12px}.jcheck p b{display:block;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+.jcbtns{display:grid;grid-template-columns:1fr;gap:8px}.jcbtns button,.jctalk{font:inherit;font-size:20px;font-weight:700;min-height:56px;border-radius:16px;border:0;background:#FBF2DE;color:#2B2A22;cursor:pointer}
+.jctalk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;background:#2E6B5A;color:#fff}
