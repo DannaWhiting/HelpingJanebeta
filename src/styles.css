@@ -2327,3 +2327,16 @@ input[data-pin]{-webkit-text-security:disc;text-security:disc;letter-spacing:.3e
 .jcheck p{font-size:20px;line-height:1.4;margin:0 0 12px}.jcheck p b{display:block;font-size:15px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
 .jcbtns{display:grid;grid-template-columns:1fr;gap:8px}.jcbtns button,.jctalk{font:inherit;font-size:20px;font-weight:700;min-height:56px;border-radius:16px;border:0;background:#FBF2DE;color:#2B2A22;cursor:pointer}
 .jctalk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;background:#2E6B5A;color:#fff}
+
+.abub.j{position:relative}.jplay{float:right;margin:-4px -6px 4px 8px;width:34px;height:34px;border-radius:50%;border:0;background:#EFA2AF;color:#4A1626;display:grid;place-items:center;cursor:pointer}
+@media(max-width:700px){
+#modal .dlg:has(.erjbox){display:flex;flex-direction:column}
+#modal .dlg:has(.erjbox)>*{order:3}
+#modal .dlg:has(.erjbox)>.x{order:0}
+#modal .dlg:has(.erjbox)>.erjhead{order:1}
+#modal .dlg:has(.erjbox)>.erjbox{order:2;margin-top:8px}
+#modal .erjbox .erjrow2{flex-direction:row-reverse}
+#modal .erjbox .erjrow2>.erjmic{width:84px!important;height:84px!important;border-radius:50%!important}
+#modal .erjbox .erjrow2>.erjmic svg{width:34px;height:34px}
+#modal .erjbox textarea{min-height:84px}
+}
