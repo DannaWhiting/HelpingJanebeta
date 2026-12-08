@@ -2883,3 +2883,87 @@ html[data-look=calm] .jltitle .jlj{color:#ff9dd9!important}html[data-look=calm] 
 
 /* Dec 7 (2): setup "things I can do" boxes fit their lists (no empty space on the right), centered side by side. */
 @media (min-width:701px){.sufeats{display:grid!important;grid-template-columns:repeat(2,max-content);justify-content:center;gap:18px}.sufcol{max-width:none!important;flex:none!important}.sufeat{padding:16px 24px 18px}}
+/* Dec 7 (3): level warning popup reads top to bottom (another .suwarn rule made it a row of narrow columns), stacked full-width buttons, Back button. */
+.supop{overflow:auto;align-items:center}
+.supopbox.suwarn{display:block!important;width:min(560px,100%)!important;max-height:calc(100dvh - 32px);overflow:auto;padding:20px 22px!important;text-align:left;font-size:16px;line-height:1.5}
+.supopbox.suwarn>*{width:auto!important;max-width:none!important;flex:none!important}
+.supopbox.suwarn h3{display:flex;gap:8px;align-items:flex-start;font-size:20px;line-height:1.25;margin:0 0 10px!important}
+.supopbox.suwarn h3 svg{flex:none;margin-top:3px}
+.supopbox.suwarn p{margin:0 0 10px}
+.supopbox.suwarn ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px}
+.supopbox.suwarn .sulvbtns{display:grid;gap:10px;margin-top:14px}
+.supopbox.suwarn .sulvbtns .btn{width:100%;justify-content:center;text-align:center;white-space:normal;min-height:48px;border-radius:14px}
+.supopbox.suwarn .sulvbtns .btn.link{min-height:44px}
+/* Dec 7 (3): sign-up "about you" boxes: phone + name, email full width, then password twice. */
+.suyou4{grid-template-columns:1fr 1fr!important}
+.suyou4 .suwide{grid-column:1/-1}
+.supwnote{margin:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-weight:400}
+@media(max-width:560px){.suyou4{grid-template-columns:1fr!important}}
+/* Dec 7 (5): support choices + weekly report */
+.jsopts{display:grid;gap:8px;margin:10px 0}
+.jsopt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--card,#fff);border:1.5px solid var(--line,#d7dde3);border-radius:14px;padding:12px 14px;cursor:pointer;color:inherit;font:inherit}
+.jsopt>span:last-child{display:grid;gap:2px}
+.jsopt b{font-size:16px}
+.jssw{flex:none;width:42px;height:24px;border-radius:999px;background:#cbd5e1;position:relative;margin-top:2px;transition:background .2s}
+.jssw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.25);transition:left .2s}
+.jsopt[aria-pressed=true]{border-color:#2E6B5A;background:#eef6f1}
+.jsopt[aria-pressed=true] .jssw{background:#2E6B5A}
+.jsopt[aria-pressed=true] .jssw::after{left:21px}
+.jssub{display:grid;gap:6px;margin:-2px 0 4px 54px}
+.jssub .yn{width:max-content;max-width:100%;flex-wrap:wrap}
+.jsalways{display:flex;gap:10px;align-items:flex-start;background:#f1f5f9;border-radius:14px;padding:12px 14px;margin:6px 0 4px;text-align:left}
+.jsalways svg{flex:none;margin-top:2px;color:#2E6B5A}
+.jsalways>div{display:grid;gap:2px}
+.jscard{margin:12px 0}
+.wkdemo{margin:0 0 10px}
+.wkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;align-items:start}
+.wkcard h2{display:flex;gap:8px;align-items:center;font-size:19px;margin:0 0 10px}
+.wkcard h3{font-size:15px;margin:16px 0 6px}
+.wkstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.wkstats>div{background:#f4f7f5;border-radius:12px;padding:10px;text-align:center;display:grid}
+.wkstats b{font-size:22px;line-height:1.2}
+.wkstats span{font-size:12.5px;color:#55606b}
+.wkbars{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.wkbars li{display:grid;grid-template-columns:44px minmax(0,1fr) 62px;gap:8px;align-items:center;font-size:14px}
+.wkfam li{grid-template-columns:minmax(0,150px) minmax(0,1fr) 34px}
+.wkfn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wkbar{height:12px;background:#eef2f6;border-radius:999px;overflow:hidden}
+.wkbar i{display:block;height:100%;background:#2E6B5A;border-radius:999px}
+.wkm{text-align:right;color:#55606b;white-space:nowrap}
+.wkchips{display:flex;flex-wrap:wrap;gap:6px}
+.wkchips span{background:#eef6f1;border:1px solid #cfe3d6;border-radius:999px;padding:4px 10px;font-size:14px}
+.wklist{margin:0;padding-left:18px;display:grid;gap:4px}
+.wkflag{display:flex;gap:6px;align-items:center;background:#fff7ed;border-radius:10px;padding:8px 10px;margin-top:12px}
+.wkuse{list-style:none;margin:0;padding:0;display:grid}
+.wkuse li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line,#e2e8f0);font-size:15px}
+.wkuse li span{display:flex;gap:6px;align-items:center}
+.wkuse li b{white-space:nowrap}
+.wkuse li.wkzero b{color:#94a3b8;font-weight:500}
+.wktry{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:560px){.jssub{margin-left:0}.wkstats b{font-size:19px}}
+/* Dec 7 (7): safety sound clips + safety moments */
+.sfxcard{margin:12px 0}.sfxopts{display:grid;gap:8px;margin:10px 0}
+.sbnote{display:flex;gap:8px;align-items:center;justify-content:center;background:#eef6f1;color:#245244;border-radius:12px;padding:8px 12px;margin:10px 0;font-size:15px}
+.smcard{margin-bottom:16px}.smcard h2{display:flex;gap:8px;align-items:center;margin:0}
+.smlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.smlist>li{border:1.5px solid #fecaca;background:rgb(254 242 242/.6);border-radius:14px;padding:12px}
+.smhead{display:grid;gap:2px;margin-bottom:6px}
+.smwords{margin:6px 0;font-size:15px}
+.smnotes{display:grid;gap:4px;margin-top:8px;border-top:1px solid #fde2e2;padding-top:8px}
+.smform{display:flex;gap:6px;flex-wrap:wrap}.smform input{flex:1 1 220px;min-width:0}
+/* Dec 7 (8): help lines, backup contact, Mom's safe card */
+.hlines{display:grid;gap:6px;margin:10px 0 4px}
+.hline{display:grid;gap:1px;text-decoration:none;color:inherit;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 12px}
+.hline b{font-size:16px;color:#b91c1c}
+.bkcard{margin:12px 0}.bkrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.bkrow label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.susub{font-size:18px;margin:18px 0 4px}
+.pjsafe{display:grid;gap:12px;background:#fff7ed;border:3px solid #dc2626;border-radius:20px;padding:18px;margin:12px 0;text-align:center}
+.pjsafe h3{font-size:26px;margin:0;display:flex;gap:8px;align-items:center;justify-content:center}
+.pjsafe p{font-size:18px;margin:0}
+.pjsafe .small{font-size:15px}
+.pjsafe .pok,.pjsafe .pnotsafe,.pjsafe .p988,.pjsafe .p911,.pjsafe .pcallfam{display:flex;gap:10px;align-items:center;justify-content:center;min-height:64px;border-radius:16px;font-size:22px;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.pjsafe .pok{background:#2E6B5A;color:#fff}
+.pjsafe .pnotsafe,.pjsafe .p911{background:#dc2626;color:#fff}
+.pjsafe .p988{background:#1d4ed8;color:#fff}
+.pjsafe .pcallfam{background:#fff;color:#1f2937;border:2px solid #cbd5e1}
