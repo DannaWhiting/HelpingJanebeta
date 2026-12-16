@@ -4772,7 +4772,7 @@ function smPurge(){const cut=Date.now()-14*864e5;smList().forEach(m=>{if(m.clip&
 {const _u=urgentFromTalk;urgentFromTalk=v=>{safetyMoment('Said something urgent (fall, pain or emergency)',v);_u(v)}}
 {const _s=scamFromTalk;scamFromTalk=v=>{safetyMoment('Possible scam',v);_s(v)}}
 {const _h=selfHarmFromTalk;selfHarmFromTalk=v=>{safetyMoment('Talked about hurting '+jsPron(S.pron).him+'self',v);_h(v)}}
-{const _e=helpEscalate;helpEscalate=function(how){const by=M.help&&M.help.by;const puck=how==='heard'||by==='puck';safetyMoment(puck?'A Jane listening device heard “'+(M.puckSaid||'help')+'”':how==='timeout'?'“I Need Help” with no answer for 10 seconds':'Asked for help (“I Need Help” / “Jane, help!”)',puck?(M.puckSaid||''):'',puck?'puck':'phone');return _e.apply(this,arguments)}}
+{const _e=helpEscalate;helpEscalate=function(how){const by=M.help&&M.help.by;const puck=how==='heard'||by==='puck';safetyMoment(puck?'A Jane listening device heard “'+(M.puckSaid||'help')+'”':how==='timeout'?'“I Need Help” with no answer for 10 seconds':'Asked for help (“I Need Help” / “Jane, help!”)',puck?(M.puckSaid||''):(M.help&&M.help.said||''),puck?'puck':'phone');return _e.apply(this,arguments)}}
 /* Mom's screen: say so when Jane is listening for safety */
 function sbNote(){if(S.safeAudio!=='on')return '';return `<div class="sbnote">${ic('mic',16)}<span>Jane is listening for safety while this screen is open.</span></div>`}
 /* admin: settings card */
@@ -4852,6 +4852,25 @@ F.safebk=fd=>{const n=String(fd.get('n')||'').trim(),p=String(fd.get('p')||'').t
  return _sv.apply(this,arguments).replace('<div class="sunoterow">',add+'<div class="sunoterow">')}}
 A.susfx=v=>suKeep(()=>{M.ob.safeAudio=v==='on'?'on':'off'});
 {const _oa2=obApply;obApply=function(o){const r=_oa2.apply(this,arguments);try{if(o&&o.safeAudio)S.safeAudio=o.safeAudio}catch(_){}return r}}
+
+
+/* ---------- Dec 8: Jane listens for a spoken answer on the "Are you hurt?" help screen ---------- */
+const HELP_HURT_RX=/\b(fell|fall|fallen|hurt|hurts|help|bleeding|can'?t (get up|breathe|move|stand)|pain|chest|dizzy|yes|yeah|please|alert|call|need|not (ok|okay|alright|all right|fine))\b/i;
+const HELP_OK_RX=/\b(i'?m|i am) (ok|okay|fine|alright|all right|good)\b|\bfalse alarm\b|\bnever ?mind\b|\bno,? (i'?m|thanks|thank you)\b/i;
+const HELP_ECHO_RX=/need your family right now|are you hurt or do you/i;
+function helpListenStop(){const r=M.helpRec;M.helpRec=null;try{r&&r.stop()}catch(_){}}
+function helpListen(){const SR=SRc();if(!SR||M.helpRec||!M.help||M.help.st!=='ask')return;let r;try{r=new SR()}catch(_){return}r.lang='en-US';r.continuous=true;r.interimResults=true;M.helpRec=r;
+ r.onresult=e=>{if(!M.help||M.help.st!=='ask'){helpListenStop();return}let t='';for(let i=0;i<e.results.length;i++)t+=' '+e.results[i][0].transcript;t=t.trim();if(!t||HELP_ECHO_RX.test(t))return;M.helpHeard=t;const el=document.getElementById('helpheard');if(el)el.textContent='“'+t+'”';
+  const hurt=HELP_HURT_RX.test(t),ok=HELP_OK_RX.test(t);
+  M.lastDev='parent';M.lastMirror=false;if(ok&&!hurt){helpListenStop();M.help.said=t;A.helpno();return}
+  if(hurt){helpListenStop();M.help.said=t;helpEscalate('confirmed')}};
+ r.onerror=()=>{};r.onend=()=>{if(M.helpRec===r){M.helpRec=null;if(M.help&&M.help.st==='ask')setTimeout(helpListen,250)}};
+ try{r.start()}catch(_){M.helpRec=null}}
+{const _hs=A.helpstart;A.helpstart=v=>{const was=M.help&&M.help.st==='ask';const r=_hs(v);if(!was){M.helpHeard='';clearTimeout(M.helpListenT);M.helpListenT=setTimeout(helpListen,3200)}return r}}
+{const _hn=A.helpno;A.helpno=v=>{clearTimeout(M.helpListenT);helpListenStop();return _hn(v)}}
+{const _hc=A.helpclose;A.helpclose=v=>{clearTimeout(M.helpListenT);helpListenStop();return _hc(v)}}
+{const _he=helpEscalate;helpEscalate=function(){clearTimeout(M.helpListenT);helpListenStop();return _he.apply(this,arguments)}}
+{const _hcard=helpCard;helpCard=function(){const x=_hcard.apply(this,arguments);if(!M.help||M.help.st!=='ask'||!SRc())return x;return x.replace('<div class="disc disc911"',`<p class="helplisten">${ic('mic',18)} You can also just say “Help me” or “I’m okay.”</p><p id="helpheard" class="helpheard">${M.helpHeard?'“'+esc(M.helpHeard)+'”':''}</p><div class="disc disc911"`)}}
 
 if(!S.onboarded){suStart(true,true)}else if(S.view!=='parent')S.screen='dash';
 render();

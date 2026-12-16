@@ -2967,3 +2967,23 @@ html[data-look=calm] .jltitle .jlj{color:#ff9dd9!important}html[data-look=calm] 
 .pjsafe .pnotsafe,.pjsafe .p911{background:#dc2626;color:#fff}
 .pjsafe .p988{background:#1d4ed8;color:#fff}
 .pjsafe .pcallfam{background:#fff;color:#1f2937;border:2px solid #cbd5e1}
+/* Dec 8: help screen listens */
+.helplisten{display:flex;gap:8px;align-items:center;justify-content:center;font-size:18px;font-weight:700;margin:6px 0 0}
+.helpheard{min-height:1.4em;text-align:center;font-size:20px;font-style:italic;margin:2px 0 6px}
+/* Dec 8: keep the check-in options inside the card on phones (they pushed the page wider, hiding the bottom bar) */
+.jssub{min-width:0;max-width:100%}
+.jssub .yn{display:flex!important;flex-wrap:wrap!important;width:auto!important;max-width:100%;gap:6px}
+.jssub .yn button{flex:1 1 auto;min-width:0;white-space:normal}
+@media(max-width:560px){.jssub{margin:0 0 4px 0!important}}
+/* Dec 8 (3): phones keep a slim, sideways-scrolling row of the main buttons on inner screens (like computers); check-in options as an even grid */
+@media(max-width:700px){
+html[data-look=calm] .cnav{display:block!important;margin:8px 0 0}
+html[data-look=calm] .cnav .tier2{display:none!important}
+html[data-look=calm] .cnav .tier1{flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:none;padding:2px 10px 6px;gap:6px!important}
+html[data-look=calm] .cnav .tier1::-webkit-scrollbar{display:none}
+html[data-look=calm] .cnav .hub{font-size:13.5px!important;padding:3px 12px 3px 4px!important;white-space:nowrap;min-height:40px}
+html[data-look=calm] .cnav .hubic{width:26px;height:26px}
+html[data-look=calm] .cnav .hubic svg{width:16px;height:16px}
+}
+.jssub .yn{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%!important;border-radius:14px!important;overflow:hidden;gap:0!important}
+.jssub .yn button{white-space:normal!important;line-height:1.2;padding:10px 4px!important;font-size:15px!important;min-height:44px;border-radius:0!important;text-align:center}
