@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import './utils/affiliateLinks.js'; // sets window.HJ_AMAZON_TAG for the app engine
 
 // React shell for Helping Jane.
 // The app engine (src/legacy/helpingJane.js) draws every screen into these

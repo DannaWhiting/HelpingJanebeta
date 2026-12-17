@@ -3022,3 +3022,14 @@ html[data-look=calm] .cnav .hubic svg{width:16px;height:16px}
 .lktog[aria-pressed=true]{border-color:#0f766e}.lktog[aria-pressed=true] .ic{background:#0f766e;color:#fff;border-color:#0f766e}
 .fincard .btn.link{white-space:normal;text-align:left;height:auto}
 .fincard>div{min-width:0}.fincard .row .btn{flex:0 1 auto;max-width:100%;min-width:0}
+/* Dec 16: Did you know + blog + calendar to-do */
+.dyk{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:0 0 14px;border-radius:16px;background:#eef6ff;border:1px solid #bfdbfe;color:#1e3a5f}
+.dyk>.ic{flex:none;color:#2563eb;margin-top:2px}.dyk>div{min-width:0}.dyk p{margin:0;font-size:16px;line-height:1.45}
+.caltd{margin-bottom:14px}
+.bloglist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.blogc{display:grid;gap:4px;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer}
+.blogc b{font-size:17px}
+.blogbody h3{margin:14px 0 6px;font-size:17px}.blogbody ul,.blogbody ol{margin:0 0 8px;padding-left:22px;line-height:1.55}.blogbody li{margin-bottom:6px}
+.blogbody p{margin:0 0 10px}
+.blogtbl{overflow-x:auto;margin:8px 0 12px}.blogtbl table{width:100%;border-collapse:collapse;font-size:15px}.blogtbl th,.blogtbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.blogtbl th{background:var(--sage-l,#e9f4ee)}
+.blogbody h4{margin:12px 0 4px;font-size:16px}.blogbody a{color:#0f766e;font-weight:600;text-decoration:underline}.affdisc{font-style:italic}
