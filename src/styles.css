@@ -3140,6 +3140,9 @@ html[data-look=calm] .cnav .hubic svg{width:16px;height:16px}
 .ptile.optout{opacity:.45;filter:grayscale(1);cursor:not-allowed}
 .holnudge{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #0f766e;border-radius:16px;padding:12px 14px;margin:10px 0;line-height:1.45}.holnudge p{margin:0}
 .hubsmsb{display:inline-flex;gap:4px;align-items:center;margin-top:2px}
+.whcons{display:block;width:100%;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e;margin-bottom:-2px}
+.pthelp{background:#f0fdfa;border:2px solid #99d5c9;border-radius:14px;padding:12px 14px;margin:14px 0;line-height:1.45}.pthelp.hot{border-color:#0f766e;background:#ecfdf5}.pthelp h3{margin:0 0 6px;display:flex;gap:6px;align-items:center}.pthr{display:flex;flex-direction:column;gap:2px;margin:8px 0}
+.bookscr{background:#f8fafc;border-radius:12px;padding:10px 12px;margin-top:8px}.bookscr p{margin:6px 0;line-height:1.5}
 #whprintroot{display:none}
 @media print{body.printwh{background:#fff!important}body.printwh>*:not(#whprintroot){display:none!important}body.printwh #whprintroot{display:block;color:#000;font:12.5px/1.45 system-ui,-apple-system,sans-serif}
 #whprintroot .whpr{page-break-after:always;break-after:page}#whprintroot .whpr:last-child{page-break-after:auto;break-after:auto}
