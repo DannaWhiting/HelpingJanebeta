@@ -3143,6 +3143,18 @@ html[data-look=calm] .cnav .hubic svg{width:16px;height:16px}
 .whcons{display:block;width:100%;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f766e;margin-bottom:-2px}
 .pthelp{background:#f0fdfa;border:2px solid #99d5c9;border-radius:14px;padding:12px 14px;margin:14px 0;line-height:1.45}.pthelp.hot{border-color:#0f766e;background:#ecfdf5}.pthelp h3{margin:0 0 6px;display:flex;gap:6px;align-items:center}.pthr{display:flex;flex-direction:column;gap:2px;margin:8px 0}
 .bookscr{background:#f8fafc;border-radius:12px;padding:10px 12px;margin-top:8px}.bookscr p{margin:6px 0;line-height:1.5}
+/* Dec 21: med reconciliation table + past visit key times fit their box */
+table.recon{width:100%;max-width:100%;table-layout:fixed;border-collapse:collapse}
+table.recon th:nth-child(1),table.recon td:nth-child(1){width:44%}
+table.recon th:nth-child(2),table.recon td:nth-child(2),table.recon th:nth-child(3),table.recon td:nth-child(3){width:18%}
+table.recon th:nth-child(4),table.recon td:nth-child(4){width:20%}
+table.recon td{overflow-wrap:anywhere;min-width:0}
+table.recon .badge{white-space:normal;max-width:100%;display:inline-block}
+table.recon label.chk,table.recon .chk.sm{display:flex!important;align-items:center;gap:6px;width:auto!important;min-width:0!important;max-width:100%;margin:6px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px}
+table.recon label.chk input{flex:none;width:20px;height:20px;margin:0}
+@media(max-width:700px){table.recon,table.recon tbody{display:block;width:100%}table.recon tr{display:grid!important;grid-template-columns:1fr 1fr;width:100%}table.recon td,table.recon th{width:auto!important}table.recon td:nth-child(4){grid-column:1/-1}}
+.pastlist li{grid-template-columns:minmax(0,11.5em) minmax(0,1fr)}
+.pasttm{white-space:normal}
 #whprintroot{display:none}
 @media print{body.printwh{background:#fff!important}body.printwh>*:not(#whprintroot){display:none!important}body.printwh #whprintroot{display:block;color:#000;font:12.5px/1.45 system-ui,-apple-system,sans-serif}
 #whprintroot .whpr{page-break-after:always;break-after:page}#whprintroot .whpr:last-child{page-break-after:auto;break-after:auto}
