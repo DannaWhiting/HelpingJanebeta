@@ -17,6 +17,38 @@
 
 ---
 
+## Completed in the preview & live, Dec 17–21, 2026 *(details in `HANDOFF_NOTES.md`)*
+- [x] **Aging at Home: Whole Home Assessment** — 6 rooms (bathroom, kitchen, bedroom, living room, laundry, outside), 4 steps per room, "Consider…" wording, disclaimer every open, Mom's home plan, ways to pay less (Taxing.com → sotaxing.com), printable checklists, Jane home-safety reminders on Mom's screen.
+- [x] **Assessments & Inspections** top tab (Masterclasses & Guides); fall-risk audit moved there; PT/OT "Therapy that can help" card.
+- [x] **Mom's village (4 circles)** in sign-up, Manage the circle and the people picker; "Other family" group; demo village restored.
+- [x] **Caregiver Support:** "We see you" box, "?" help on journal / respite / support cards, journal download.
+- [x] **Ask a neighbor to check on Mom** (one-tap from the help alert and missed check-in).
+- [x] **Family Hub invite levels** (Urgent / Need a favor / Social), opt-outs honored in pickers and alerts, Do Not Disturb help + Jane contact card, text mode choice, holiday nudge.
+- [x] **Jane's List call-to-book** (no pretend booking).
+- [x] **Hospital family thread:** Jane answers family questions from shared updates and finds places (coffee, food) near the hospital.
+- [x] **Parent screen:** Jane always answers (25 s timeout + fallback); Ask Jane remembers tool lookups.
+- [x] **Layout fixes:** med reconciliation table, past-visit key times.
+- [x] **Safety check heads-up:** 10-second "Okay / Not right now" on Mom's screen before View Mom's Room opens; caregiver told if declined.
+- [x] **Mom's "I need a ride"** questions shown as a pop-up so they can't scroll away.
+- [x] **ER "Tell Jane" pop-up** shows and sends family texts; "See the texts" jumps to the family thread.
+- [x] **Record a Doctor Visit** tab under Health & Meds.
+- [x] **Import contacts** (phone picker, .vcf, .csv) into the circle with Family Hub invites.
+- [x] **Jane is always "she"** (her pronouns no longer flip when caring for Dad).
+- [x] **Free fire-safety programs** panel in the assessment (fire department lookup with phone, Red Cross Sound the Alarm, what to say).
+
+## New action items from Dec 17–21
+- [ ] **Real "View Mom's Room" heads-up on Mom's device:** push the 10-second "Okay / Not right now" prompt to the Jane tablet/phone app (needs native push + WebRTC, Phase 4), send the "declined" notice to the caregiver as push/text (Twilio).
+- [ ] **Honor message levels when sending** (skip people who opted out of favors/social), let members change levels from their link, real text mode (Twilio two-way relay) and A2P registration that covers it.
+- [ ] **One dedicated Jane number that both texts and calls** (toll-free or 10DLC; replaces placeholder `JANE_NUM` (555) 010-5263 and the contact card).
+- [ ] **Supabase tables for new data:** `S.wha` (assessment answers + disclaimer agreements with who/when), `S.cues` / `S.cueLog` (Mom's reminders), circle `ring` / `near` / `lv` fields, journal entries, imported contacts.
+- [ ] **Google Places phone numbers:** the fire-department lookup asks `api/places-search` for phone numbers (`phone=1`), which uses a pricier Places field. Only that lookup requests it; check Google billing after launch. No new environment variables were added.
+- [ ] **Jane's List:** add PT/OT and yard-help categories; real listings with phone/website.
+- [ ] **Attorney review:** assessment disclaimer and product/Taxing.com recommendations (ask-the-attorney items 19–20).
+- [ ] **Contact Picker:** works on Android Chrome; iPhone Safari has no contact picker, so iPhone users import an iCloud .vcf (instructions built in). Native app can use the real contacts permission later.
+- [ ] **Ask for Help with Mom screen redesign** (Danna, Dec 21: busy and confusing; proposal in `HANDOFF_NOTES.md`).
+
+---
+
 ## Phase 1: Immediate App Fixes *(No New Services Needed — Build & Push Today)*
 - [x] **Website hosting & code vault** — GitHub (`DannaWhiting/HelpingJanebeta`) and Vercel connected and updating live.
 - [x] **Push preview changes live (`"push it"`):** Teal Fax button, Remote Mode (`"Where are you right now?"`, nurse page, remote checklist), and keeping right-now favors off the calendar. *(Pushed Dec 3, commit 615ac4b.)*
@@ -96,6 +128,6 @@
 - [ ] **Pharmacist review** of the Caregiver Cheat Sheet library text.
 - [ ] **Attorney review of the medicine-list acknowledgment** *(built Dec 5: first visit to Medications asks the admin to have the list checked by a doctor or pharmacist; records who acknowledged and when, and who checked the list)*; store these records on the server (Supabase).
 - [ ] **Elder law attorney review** of HIPAA release vs. Medical POA guidance *(remote mode & vault reminders)*.
-- [ ] **Update Terms & Privacy Policy:** Update `"Live Safety Drop-In"` to `"View Mom's Room · Instant Safety Check"`; disclose texts sent on caregiver's behalf, automatic `"from Jane"` texts, and opt-in location.
+- [ ] **Update Terms & Privacy Policy:** Update `"Live Safety Drop-In"` to `"View Mom's Room · Instant Safety Check"` (and describe the 10-second heads-up and "Not right now"); disclose texts sent on caregiver's behalf, automatic `"from Jane"` texts, and opt-in location.
 - [ ] **Signed HIPAA BAAs** in place with **Supabase, Twilio, Fax provider (Phaxio/Sinch), and Anthropic** before handling live PHI.
 - [ ] **Real-world AI & launch strip-out:** Test Jane's AI judgment on messy voice messages, one-person texts, false alarms, med doses, and doc requests; strip out all preview/demo buttons (`Founder ops`, `"Demo: 30 minutes..."`, sample replies, `TEST_TOOLS=on`).

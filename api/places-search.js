@@ -98,10 +98,10 @@ function mockResults(q, origin) {
     .map(({ match, ...r }) => r);
 }
 
-async function google(key, body) {
+async function google(key, body, extra) {
   const r = await fetch(SEARCH_URL, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': FIELDS },
+    headers: { 'content-type': 'application/json', 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': extra ? FIELDS + ',' + extra : FIELDS },
     body: JSON.stringify(body),
   });
   const data = await r.json().catch(() => ({}));
@@ -154,7 +154,9 @@ export default async function handler(req, res) {
       body.textQuery = `${q} near ${near}`;
     }
 
-    const places = await google(key, body);
+    // Phone numbers only when asked (src.phone), since that field costs more per search.
+    const wantPhone = String(src.phone || '') === '1';
+    const places = await google(key, body, wantPhone ? 'places.nationalPhoneNumber' : '');
     let results = places
       .filter((p) => p.location)
       .map((p) => {
@@ -166,6 +168,7 @@ export default async function handler(req, res) {
           lng: p.location.longitude,
           openNow: p.currentOpeningHours?.openNow ?? p.regularOpeningHours?.openNow ?? null,
         };
+        if (p.nationalPhoneNumber) r.phone = p.nationalPhoneNumber;
         if (origin) r.distanceMiles = miles(origin, r);
         return r;
       });

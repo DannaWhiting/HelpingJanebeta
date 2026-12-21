@@ -3168,6 +3168,10 @@ table.recon label.chk input{flex:none;width:20px;height:20px;margin:0}
 .erjfam .btn.link{margin:0 12px 8px}
 .cimpq{width:100%;min-height:42px;border-radius:10px;border:1px solid #cbd5e1;padding:6px 10px;font:inherit;margin-top:6px}
 .phone{position:relative}
+.whfreeb{cursor:pointer;font:inherit;text-decoration:underline;display:inline-flex;align-items:center;gap:3px}
+.whfree{background:#f0fdf4;border:2px dashed #16a34a;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.45}.whfree h4{margin:0 0 6px;display:flex;gap:6px;align-items:center}.whfree ul{margin:0 0 10px;padding-left:18px;display:grid;gap:6px}
+.whfirel{display:grid;gap:8px;margin:10px 0}.whfirep{display:grid;gap:4px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;padding:8px 10px}.whfirep .btn{justify-self:start}
+.whfreesay{background:#fff;border-radius:10px;padding:8px 10px;margin-top:10px}.whfreesay p{margin:4px 0 6px}
 #whprintroot{display:none}
 @media print{body.printwh{background:#fff!important}body.printwh>*:not(#whprintroot){display:none!important}body.printwh #whprintroot{display:block;color:#000;font:12.5px/1.45 system-ui,-apple-system,sans-serif}
 #whprintroot .whpr{page-break-after:always;break-after:page}#whprintroot .whpr:last-child{page-break-after:auto;break-after:auto}
