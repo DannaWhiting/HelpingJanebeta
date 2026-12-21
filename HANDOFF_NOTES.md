@@ -4,6 +4,10 @@
 **Repository:** `DannaWhiting/HelpingJanebeta`, branch `main` (auto-deploys to Vercel: https://helping-jane-vite.vercel.app)
 **Owner:** Danna Whiting (non-technical; keep explanations simple; the app must be easy to use at 2 AM)
 **Master to-do list:** `MASTER_CHECKLIST.md` (launch target Feb 1, 2027)
+**Hours log:** `WORK_LOG.md` (and `WORK_LOG.csv` for Excel) — every session since Nov 28, 2026
+**Detailed session notes:** `docs/notes/` — every handoff note from Nov 30 to Dec 21 (`handoff-notes-*.md`) and `ask-the-attorney.md` (legal questions for the attorney)
+
+**Keeping these files current (every session):** add the session's row to `WORK_LOG.md` and `WORK_LOG.csv`; add new work and next steps here; tick or add items in `MASTER_CHECKLIST.md`; add legal questions to `docs/notes/ask-the-attorney.md`. Commit them with the code. The same files are also kept in the claude.ai project "Helping Jane" (`claude/…`), so update both.
 
 ---
 
