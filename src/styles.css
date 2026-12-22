@@ -3202,3 +3202,4 @@ table.recon label.chk input{flex:none;width:20px;height:20px;margin:0}
 .a7tw{overflow-x:auto}.a7t{width:100%;border-collapse:collapse;background:#fff;font-size:14px}.a7t th,.a7t td{border:1px solid #d6d3c9;padding:8px;text-align:left;vertical-align:top}
 .a7opsc{background:#FBF2DE}.a7opsc .opsh:first-child{margin-top:0}.a7t th{white-space:normal!important;min-width:90px}.a7t td:first-child{min-width:130px}
 .a7demo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 12px;border:2px dashed #b45309;border-radius:14px;background:#fffbeb;color:#7c2d12;font:inherit;font-weight:700;cursor:pointer}.btn.a7home{width:100%;margin-top:12px;white-space:normal}
+.a7how{margin:0 0 10px}.a7how summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline}.a7how p{margin:0 0 6px}.a7how ul{margin:0;padding-left:20px;display:grid;gap:6px}
