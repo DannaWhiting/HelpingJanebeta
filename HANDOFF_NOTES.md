@@ -132,6 +132,8 @@
 - **Order when she's okay (Danna's catch, 9:00 PM):** medicines box first while the 48-hour medicine check is still open (call the pharmacist, or compare the lists with Jane) → nurse manager → telehealth → CVS MinuteClinic → urgent care. "What is this visit for?" explains the visit. MinuteClinic is left out when something is new or worse, because urgent care can do more tests. No MinuteClinic page confirms it offers post-hospital visits, so the script says to ask first. **Walgreens Virtual Healthcare is left out on purpose:** it doesn't take Medicare (checked Dec 21, 2026).
 - **Complaint page:** calling is the main path, mail or fax second, not regular email; "reference number" explained and saved.
 
+- **9:08 PM round (replaces the order above):** Danna spotted that urgent care contradicted itself, since it doesn't replace the follow-up visit. **She's okay:** medicines → nurse manager (first opening, cancellation list, call back) → health plan finds a visit, in person or telehealth (Traditional Medicare: hospital case manager) → CVS MinuteClinic → "Still nothing? Take the first opening, even if it's later." No urgent care. **New or worse:** nurse line → urgent care today, for the new problem. The complaint letter is written only when a clinic refusal was saved first.
+
 ## 5. Exact next steps
 
 0. **7-day visit is live.** Danna may send wording changes (edit `a7Script()`); check voice notes and Print / save PDF on the live site.
