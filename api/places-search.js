@@ -9,6 +9,8 @@
 // so Ask Jane and the map buttons can be tried. Once the key is set, it switches to
 // live Google results automatically. No code change needed.
 
+import { npiLookup } from '../lib/npi.js';
+
 export const config = { maxDuration: 20 };
 
 const SEARCH_URL = 'https://places.googleapis.com/v1/places:searchText';
@@ -113,6 +115,7 @@ async function google(key, body, extra) {
 }
 
 export default async function handler(req, res) {
+  if (req.query && req.query.doctor) return npiLookup(req, res); // doctor lookup shares this function
   if (req.method !== 'GET' && req.method !== 'POST') return res.status(405).json({ error: 'Use GET or POST' });
   if (!sameOrigin(req)) return res.status(403).json({ error: 'Forbidden' });
 
