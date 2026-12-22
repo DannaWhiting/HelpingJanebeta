@@ -25,7 +25,33 @@ create table if not exists public.pcp_access_audit (
   note               text,            -- free text: never exported
   voice_clips        text[] not null default '{}',
   state              text,
-  zip                text
+  zip                text,
+  shared_with_hj     boolean not null default false,   -- the caregiver tapped "Yes, share it" for this report
+  consent_version    text,
+  check (not shared_with_hj or consent_version is not null)
+);
+
+-- "Stop sharing": a separate append-only record, so the report itself never changes.
+create table if not exists public.pcp_access_share_stop (
+  report_id   uuid primary key references public.pcp_access_audit (id),
+  stopped_at  timestamptz not null default now(),
+  stopped_by  uuid not null default auth.uid()
+);
+
+-- Log of notices sent to clinics and health plans (server only).
+create table if not exists public.pcp_access_notices (
+  id            uuid primary key default gen_random_uuid(),
+  recipient     text not null,
+  recipient_type text not null check (recipient_type in ('clinic','plan')),
+  period_start  date not null,
+  period_end    date not null,
+  report_count  int not null check (report_count > 0),
+  body          text not null,
+  approved_by   uuid,
+  sent_at       timestamptz,
+  delivery      text check (delivery in ('email','fax','mail')),
+  created_at    timestamptz not null default now(),
+  unique (recipient_type, recipient, period_start, period_end)
 );
 
 create index if not exists pcp_access_audit_plan_idx   on public.pcp_access_audit (insurance_carrier, plan_type);
@@ -56,14 +82,26 @@ grant select, insert on public.pcp_access_audit to authenticated;
 create policy "add own reports"  on public.pcp_access_audit for insert to authenticated with check (created_by = auth.uid());
 create policy "read own reports" on public.pcp_access_audit for select to authenticated using (created_by = auth.uid());
 
--- Export view, grouped by plan then clinic. Leaves out family names, notes, recordings, member IDs, exact dates and full ZIPs.
+alter table public.pcp_access_share_stop enable row level security;
+revoke all on public.pcp_access_share_stop from anon, authenticated;
+grant select, insert on public.pcp_access_share_stop to authenticated;
+create policy "stop own sharing" on public.pcp_access_share_stop for insert to authenticated
+  with check (stopped_by = auth.uid() and exists (select 1 from public.pcp_access_audit a where a.id = report_id and a.created_by = auth.uid()));
+create policy "read own stops" on public.pcp_access_share_stop for select to authenticated using (stopped_by = auth.uid());
+
+alter table public.pcp_access_notices enable row level security;   -- no policies: families can't read it
+revoke all on public.pcp_access_notices from anon, authenticated;
+
+-- ONLY reports the caregiver agreed to share, and hasn't stopped sharing.
+-- Export view, grouped by plan then clinic. Leaves out family names, hospital, notes, recordings, member IDs, exact dates and ZIPs.
 -- Server only (service_role, behind the Founder ops sign-in).
 create or replace view public.pcp_access_report with (security_invoker = true) as
 select insurance_carrier as insurance_plan, plan_type, clinic_name as clinic, clinic_address,
        pcp_first_name as doctor_first_name, pcp_last_name as doctor_last_name, pcp_npi as npi,
-       state, left(zip, 3) as zip3, extract(year from refused_at)::int as year,
+       state, to_char(refused_at, 'YYYY-MM') as month,
        (refused_at::date - discharge_date) as days_after_discharge, reason, is_pilot_member, event_type
-from public.pcp_access_audit
+from public.pcp_access_audit a
+where shared_with_hj and not exists (select 1 from public.pcp_access_share_stop s where s.report_id = a.id)
 order by insurance_carrier, plan_type, clinic_name, refused_at;
 revoke all on public.pcp_access_report from anon, authenticated;
 grant select on public.pcp_access_report to service_role;
