@@ -129,7 +129,7 @@
 
 - **8:55 PM round, backup care rebuilt (`backup7`):** first question "How Is Mom Right Now?" (`pcp.how`). Okay: call back for the nurse or office manager → telehealth → urgent care as the last choice, by the day before the deadline (`a7GoBy`; adds a calendar reminder, and "Get Mom seen by…" stays on the To Do list). New or worse: nurse line now → urgent care today. Emergency: Call 911 + face sheet. 911 signs show on every path.
 - **Urgent care guide:** what it can and can't do, cost by plan type (copays read from the insurance card when printed), and "Show the front desk" (`a7desk`: ID, insurance, allergies, conditions, medicines, discharge summary). Discharge papers aren't needed if Jane has them. If the medicine list hasn't been checked since the hospital, it says to bring every bottle.
-- **CVS MinuteClinic** is offered as a side choice (simple problems; takes many but not all Medicare plans). **Walgreens Virtual Healthcare is left out on purpose:** it doesn't take Medicare (checked Dec 21, 2026).
+- **Order when she's okay (Danna's catch, 9:00 PM):** medicines box first while the 48-hour medicine check is still open (call the pharmacist, or compare the lists with Jane) → nurse manager → telehealth → CVS MinuteClinic → urgent care. "What is this visit for?" explains the visit. MinuteClinic is left out when something is new or worse, because urgent care can do more tests. No MinuteClinic page confirms it offers post-hospital visits, so the script says to ask first. **Walgreens Virtual Healthcare is left out on purpose:** it doesn't take Medicare (checked Dec 21, 2026).
 - **Complaint page:** calling is the main path, mail or fax second, not regular email; "reference number" explained and saved.
 
 ## 5. Exact next steps
