@@ -119,6 +119,10 @@
 - Doctor lookup now runs when the calling screen opens and fills NPI and address by itself when the match is clear (same phone, or one match with first and last name), with "Not the right doctor" to undo.
 - SQL file adds the sharing permission, a "stop sharing" table, a notices log, and an export view limited to shared reports. Tested locally.
 
+- **8:37 PM round (replaces parts of the notes above):** Danna wants this quick and easy. The refusal screen is now "What Did the Clinic Say?": check all that apply (`reasons` list, 8 choices), folded "Add a note or recording", folded "Jane filled in the rest", and one **Save** button that always goes straight to backup care. The pop-up (`a7miss`) and the backup-care section on this screen are gone. Nothing is required.
+- **Sharing permission REMOVED** from the caregiver screen (Danna will decide the process). Every report is private, so the owner's 7-day refusals and Notices pages show sample data only.
+- Jane completes a partial face sheet ("Dr. Patel", "200 Health Way") from the doctor registry, then Google Places, and saves it back. Sign-up now asks for the doctor's first and last name and the full address.
+
 ## 5. Exact next steps
 
 0. **7-day visit is live.** Danna may send wording changes (edit `a7Script()`); check voice notes and Print / save PDF on the live site.
