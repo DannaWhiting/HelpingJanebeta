@@ -41,7 +41,8 @@
 - [x] **7-day post-hospital visit + clinic refusal report** *(live Dec 21, commit 654edaa)*: wording changes may follow.
 - [ ] **One-tap recorded calls to the doctor's office** (Twilio): call goes through Jane's number, plays a recording notice, and the recording and transcript land in the 7-day report. Attorney item 23 first.
 - [ ] **Refusal records for real:** run `supabase/migrations/20261221_pcp_access_audit.sql` in Supabase, send each report to it, store voice notes in secure storage, add the family-membership check, and set `is_pilot_member` on the account.
-- [ ] **Real nurse line and plan phone numbers** from the insurance plan lookup.
+- [ ] **Test the insurance card reader** with real cards, front and back *(built Dec 21)*. Anthropic BAA must be signed before real families' cards are read.
+- [ ] **One-tap sending of the urgent care complaint** to the health plan (letter built Dec 21): needs fax or email, each plan's grievance address, and the parent's OK or an Appointment of Representative form on file.
 - [ ] **Decide how families give permission to share refusal reports** (Danna, Dec 21: the "Help fix this for other families" section was removed). Until then no report reaches the owner page. One idea: ask once during sign-up instead of on every report.
 - [ ] **Automatic notices to clinics and health plans** (letters and settings built Dec 21): a monthly or quarterly job on the server, sent by Resend or fax, logged in `pcp_access_notices`. Needs Supabase, contact addresses for each plan and clinic, and attorney items 22 and 24 first.
 - [ ] **Test the doctor NPI lookup on the live site** with a real doctor (`api/npi.js`, built Dec 21; free, no key).
