@@ -3172,6 +3172,10 @@ table.recon label.chk input{flex:none;width:20px;height:20px;margin:0}
 .whfree{background:#f0fdf4;border:2px dashed #16a34a;border-radius:14px;padding:12px 14px;margin:10px 0;line-height:1.45}.whfree h4{margin:0 0 6px;display:flex;gap:6px;align-items:center}.whfree ul{margin:0 0 10px;padding-left:18px;display:grid;gap:6px}
 .whfirel{display:grid;gap:8px;margin:10px 0}.whfirep{display:grid;gap:4px;background:#fff;border:1px solid #bbf7d0;border-radius:10px;padding:8px 10px}.whfirep .btn{justify-self:start}
 .whfreesay{background:#fff;border-radius:10px;padding:8px 10px;margin-top:10px}.whfreesay p{margin:4px 0 6px}
+.jsugbox{border:2px solid #CFE3D4;background:#f4faf5;border-radius:14px;padding:12px 14px;margin:6px 0}.jsugh{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:17px}.jsugh .janeav{width:26px;height:26px;font-size:13px}
+.jsugwhy{margin:0 0 8px;color:#355}.jsugl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jsugc{display:inline-flex;align-items:center;gap:6px;border:2px solid #2E6B5A;background:#fff;color:#1f3d34;border-radius:999px;padding:7px 14px 7px 10px;font:inherit;cursor:pointer;min-height:44px;text-align:left}.jsugt{display:grid;line-height:1.2}.jsugc small{color:#557;font-size:12px}.jsugc b{font-size:15px}.jsugc.on{background:#2E6B5A;color:#fff}.jsugc.on small{color:#e6f2ec}
+.jsugmore{margin-top:8px}
 #whprintroot{display:none}
 @media print{body.printwh{background:#fff!important}body.printwh>*:not(#whprintroot){display:none!important}body.printwh #whprintroot{display:block;color:#000;font:12.5px/1.45 system-ui,-apple-system,sans-serif}
 #whprintroot .whpr{page-break-after:always;break-after:page}#whprintroot .whpr:last-child{page-break-after:auto;break-after:auto}
