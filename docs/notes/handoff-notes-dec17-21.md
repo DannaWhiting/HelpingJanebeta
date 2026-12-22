@@ -2,6 +2,9 @@
 
 *(Project doc `claude/handoff-notes-dec17.md`. Its work log is in `WORK_LOG.md` at the repository root.)*
 
+## Dec 21, round 7 (preview only, version 1797904822-99d1, waiting for "push it")
+- 7-day post-hospital doctor visit, clinic refusal report, backup care, Founder ops refusal report. Full details and the open "Medicare requires" question: `HANDOFF_NOTES.md` section 4c.
+
 ## PUSHED Dec 21, 5:39 PM: commit 33b37a1 (Vercel succeeded). Round 5 + full backup is LIVE.
 - Repo has `HANDOFF_NOTES.md` (what was built, architecture, database status, next steps) and `MASTER_CHECKLIST.md` updated with Dec 17–21 work + new action items. No new environment variables.
 - **Round 5:** Jane is always "she" (`janeShe()` wraps `genderSwap`, protects Jane's pronouns up to the first mention of the parent in the sentence). Assessment "Free programs" chip is now a button that opens a panel (`whFreeView`): local fire department (free alarms, home visits, extinguisher training, non-emergency number), Red Cross Sound the Alarm 1-800-RED-CROSS, bed-shaker alarms, "Find Mom's fire department" (`placesSearch` with `phone:1`; `api/places-search.js` returns `phone` only when asked, since that Google field costs more), What to say + Copy (`A.whfreecopy`). Drop-in state renamed `M.dropIn` (`M.drop` belongs to the clinic drop-box link).
