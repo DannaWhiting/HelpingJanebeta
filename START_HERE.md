@@ -24,7 +24,7 @@ At the end of **every working session** (and whenever Danna asks), update all of
 
 Notes can go to GitHub right away, even when code is waiting for Danna's "push it": commit **only the note files** (`git add START_HERE.md HANDOFF_NOTES.md MASTER_CHECKLIST.md WORK_LOG.md WORK_LOG.csv docs/`), never the unapproved code.
 
-**Unapproved code is never left only in a chat's workspace** (a new chat can't see it). Before a session ends, commit preview-only code to the branch `preview-pending` (never `main`). When Danna says "push it", merge `preview-pending` into `main`, push, and delete the branch. A new session should check that branch first: if it exists, that work is in the preview and waiting for Danna.
+**Unapproved code is never left only in a chat's workspace** (a new chat can't see it). Before a session ends, commit preview-only code to the branch `preview-pending` (never `main`). When Danna says "push it", merge `preview-pending` into `main` and push. (Claude can't delete branches from here, so the branch stays.) A new session should run `git log --oneline origin/main..origin/preview-pending`: anything listed is in the preview and waiting for Danna; nothing listed means everything is live.
 
 Sessions happen on days Danna works; nothing runs on its own on other days.
 
