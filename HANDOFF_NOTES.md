@@ -1,6 +1,6 @@
 # Helping Jane — Handoff Notes
 
-**Last updated:** December 21, 2026, 8:15 PM (Central time)
+**Last updated:** December 21, 2026, 9:24 PM (Central time)
 **Read `START_HERE.md` first** (standing instructions: keep every note in both GitHub and the claude.ai project, updated every session).
 **Repository:** `DannaWhiting/HelpingJanebeta`, branch `main` (auto-deploys to Vercel: https://helping-jane-vite.vercel.app)
 **Owner:** Danna Whiting (non-technical; keep explanations simple; the app must be easy to use at 2 AM)
@@ -21,6 +21,8 @@
 5. Commit and push to `main`; Vercel builds and puts it live in about a minute.
 
 **Before every push:** copy `src/legacy/helpingJane.js` to a `.mjs` file and run `node --check` on it. Vercel builds the file as an ES module, which rejects two functions with the same name; the preview runs it as a classic script and silently lets the second one win. (A duplicate `cueCard` broke a Vercel build on Dec 17.)
+
+**Vercel limit: at most 12 files in `api/`.** The free (Hobby) plan rejects a 13th function, and the whole build fails. On Dec 21 `api/npi.js` was the 13th. The doctor lookup now lives in `lib/npi.js` and is called through `/api/places-search?doctor=1`. `api/` is at 12 now: put new server code in `lib/` and share an existing function, or upgrade the Vercel plan. **Before every push, count the files in `api/`, and check the Vercel status of `preview-pending`** (it had been failing since 8:22 PM).
 
 **Danna's standing rules**
 - Keep existing screens and styling unless asked.
@@ -105,13 +107,13 @@
 - **Demo button** on Home (preview/beta only): "Demo: Mom was just discharged" (`A.a7just`) resets the stay, uses a sample Medicare Advantage plan and opens the just-home pop-up, which now has a "Call Dr. … for the 7-day visit" button.
 - **Limits:** reports stay on the caregiver's device until Supabase; nothing is sent to plans or CMS. Printing is blocked inside the preview (works on the live site). Real urgent care results need the Google Maps key.
 
-## 4d. PREVIEW ONLY, waiting for "push it" (Dec 21, 8:18 PM; code on `preview-pending`)
+## 4d. LIVE since Dec 21, 9:22 PM (commit bd8ff86; built and tested in preview from 8:18 PM)
 - Removed "Medicare holds her plan to that 7-day standard, and I'll need to let the plan know…" from the pushback script (Danna).
 - **Record or Take Notes During the Call** is now on the calling screen (`a7RecBox`, `a7Note`), and stays on the refusal report. One shared note, saved as `pcp.draft`; goes into the refusal record, or into `pcp.callNote` when an appointment is confirmed.
 - **Limit:** a web app can't hear a call made on the same phone. The screen explains the choices (speaker + computer/tablet, the phone's own recorder, or notes). True one-tap call recording needs Twilio: place the call through Jane's number with a recorded notice, and save the recording to the report.
 
 - **8:24 PM round:** "Log Refusal & Open Backup Care" looked dead when no reason was tapped (it only scrolled up to a small note). Now a pop-up (`a7miss`) asks for the missing reason, doctor name or clinic address, then finishes. Reason is required; the rest can be left blank.
-- Report now stores doctor first name, last name, clinic address and NPI; same in the CSV, PDF and SQL file. **NPI lookup:** new `api/npi.js` asks Medicare's free public NPI Registry (no key). Jane shows matches and the caregiver taps the right one; changing the name clears the NPI. The demo family gets a sample match. Not tested against the real registry yet: test on the live site.
+- Report now stores doctor first name, last name, clinic address and NPI; same in the CSV, PDF and SQL file. **NPI lookup:** new `lib/npi.js` (through `/api/places-search?doctor=1`) asks Medicare's free public NPI Registry (no key). Jane shows matches and the caregiver taps the right one; changing the name clears the NPI. The demo family gets a sample match. Not tested against the real registry yet: test on the live site.
 - Backup care is on the report screen too ("How to get backup care", with a skip link), and `backup7` is now 3 numbered steps: nurse line, urgent care, calendar.
 
 - **8:30 PM round, sharing and notices:** the caregiver must tap Yes or No to share each report (`share_consent`, wording version `A7_CONSENT`), and can stop later (`S.pcpShareOff`). Founder ops shows ONLY shared reports: doctor, clinic, plan, reason, state, month, days after discharge. Never name, birthday, member ID, hospital, notes, recordings.

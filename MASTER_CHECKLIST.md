@@ -38,15 +38,16 @@
 - [x] **Free fire-safety programs** panel in the assessment (fire department lookup with phone, Red Cross Sound the Alarm, what to say).
 
 ## New action items from Dec 17–21
-- [x] **7-day post-hospital visit + clinic refusal report** *(live Dec 21, commit 654edaa)*: wording changes may follow.
+- [x] **7-day post-hospital visit + clinic refusal report** *(live Dec 21, commits 654edaa and bd8ff86)*: wording changes may follow.
 - [ ] **One-tap recorded calls to the doctor's office** (Twilio): call goes through Jane's number, plays a recording notice, and the recording and transcript land in the 7-day report. Attorney item 23 first.
 - [ ] **Refusal records for real:** run `supabase/migrations/20261221_pcp_access_audit.sql` in Supabase, send each report to it, store voice notes in secure storage, add the family-membership check, and set `is_pilot_member` on the account.
 - [ ] **Nurse or doctor review of the backup care page** (built Dec 21): the pharmacist and Poison Help step, opening on the "okay" path with the worse and emergency buttons at the top, the 24-hour wait for a call back, the 911 signs, what urgent care can and can't do, and when to use urgent care (only for something new or worse).
 - [ ] **Test the insurance card reader** with real cards, front and back *(built Dec 21)*. Anthropic BAA must be signed before real families' cards are read.
 - [ ] **One-tap sending of the urgent care complaint** to the health plan (letter built Dec 21): needs fax or email, each plan's grievance address, and the parent's OK or an Appointment of Representative form on file.
+- [ ] **Vercel function limit:** the free plan allows 12 server functions and the app uses all 12. Upgrade the Vercel plan before launch, or keep sharing functions. Also check whether the free plan allows commercial use.
 - [ ] **Decide how families give permission to share refusal reports** (Danna, Dec 21: the "Help fix this for other families" section was removed). Until then no report reaches the owner page. One idea: ask once during sign-up instead of on every report.
 - [ ] **Automatic notices to clinics and health plans** (letters and settings built Dec 21): a monthly or quarterly job on the server, sent by Resend or fax, logged in `pcp_access_notices`. Needs Supabase, contact addresses for each plan and clinic, and attorney items 22 and 24 first.
-- [ ] **Test the doctor NPI lookup on the live site** with a real doctor (`api/npi.js`, built Dec 21; free, no key).
+- [ ] **Test the doctor NPI lookup on the live site** with a real doctor (`lib/npi.js` through `/api/places-search?doctor=1`, built Dec 21; free, no key).
 - [ ] **Real "View Mom's Room" heads-up on Mom's device:** push the 10-second "Okay / Not right now" prompt to the Jane tablet/phone app (needs native push + WebRTC, Phase 4), send the "declined" notice to the caregiver as push/text (Twilio).
 - [ ] **Honor message levels when sending** (skip people who opted out of favors/social), let members change levels from their link, real text mode (Twilio two-way relay) and A2P registration that covers it.
 - [ ] **One dedicated Jane number that both texts and calls** (toll-free or 10DLC; replaces placeholder `JANE_NUM` (555) 010-5263 and the contact card).
