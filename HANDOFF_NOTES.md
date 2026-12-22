@@ -134,6 +134,10 @@
 
 - **9:08 PM round (replaces the order above):** Danna spotted that urgent care contradicted itself, since it doesn't replace the follow-up visit. **She's okay:** medicines → nurse manager (first opening, cancellation list, call back) → health plan finds a visit, in person or telehealth (Traditional Medicare: hospital case manager) → CVS MinuteClinic → "Still nothing? Take the first opening, even if it's later." No urgent care. **New or worse:** nurse line → urgent care today, for the new problem. The complaint letter is written only when a clinic refusal was saved first.
 
+- **9:16 PM round (current design, replaces the earlier orders):** Calling screen: if it's still no, don't hang up, ask for the nurse or office manager; voicemail script (`a7Vm()`). Refusal screen also asks "Did you reach the nurse or office manager?" (`manager_contact`). **She's okay = 4 steps, one open at a time:** (1) pharmacist right away, with Poison Help 1-800-222-1222; (2) give the office a day (`a7StartWait()` skips weekends and big holidays, 9 AM to 4 PM, reminder + "Did they call back?" at the top of Home when time is up; if the deadline is a day away it says to call the plan now too); (3) health plan, or hospital for Traditional Medicare, then "Did the health plan help?" (found a visit / will call back / no / couldn't get through, plus a reference number); (4) get her seen now: MinuteClinic, or switch to "new or worse" for urgent care. "Someone calls back later? Take that visit too."
+- "Get Mom a visit with Dr. …" now stays on the To Do list until a visit with the doctor's office is confirmed, even if a backup visit is set.
+- **Follow-up log:** `S.accessLog` (append-only: manager_contact, manager_callback, health_plan_help, hospital_help). Owner page has a "Did the health plan's phone line help?" table, and it's in the plan letters and CSV. Sample data only until the sharing decision. SQL table `pcp_access_followup` added.
+
 ## 5. Exact next steps
 
 0. **7-day visit is live.** Danna may send wording changes (edit `a7Script()`); check voice notes and Print / save PDF on the live site.
