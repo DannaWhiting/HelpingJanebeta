@@ -22,6 +22,7 @@ create table if not exists public.pcp_access_audit (
   discharge_date     date not null,
   target_date        date not null generated always as (discharge_date + 7) stored,
   reasons            text[] not null default '{}' check (reasons <@ array['past_7_days','no_np_pa_telehealth','sent_to_uc_er','plan_or_scheduling','records_first','no_answer','doctor_away','other']),   -- check all that apply
+  manager_contact    text check (manager_contact in ('voicemail','said_no','not_reached')),
   note               text,            -- free text: never exported
   voice_clips        text[] not null default '{}',
   state              text,
@@ -125,3 +126,22 @@ grant select, insert on public.urgent_care_after_refusal to authenticated;
 create policy "add own urgent care" on public.urgent_care_after_refusal for insert to authenticated with check (created_by = auth.uid());
 create policy "read own urgent care" on public.urgent_care_after_refusal for select to authenticated using (created_by = auth.uid());
 -- care_transition_metrics: alter table public.care_transition_metrics add column urgent_care_after_refusal boolean not null default false;
+
+-- What happened after a refusal: did the office call back, and did the health plan's phone line help? (append-only, private to the family)
+create table if not exists public.pcp_access_followup (
+  id                uuid primary key default gen_random_uuid(),
+  created_at        timestamptz not null default now(),
+  created_by        uuid not null default auth.uid(),
+  report_id         uuid references public.pcp_access_audit (id),
+  event_type        text not null check (event_type in ('manager_contact','manager_callback','health_plan_help','hospital_help')),
+  outcome           text not null check (outcome in ('voicemail','visit','no','nocall','callback','noreach')),
+  insurance_carrier text,
+  plan_type         text,
+  reference         text              -- never exported
+);
+create index if not exists pcp_access_followup_plan_idx on public.pcp_access_followup (insurance_carrier, event_type, outcome);
+alter table public.pcp_access_followup enable row level security;
+revoke all on public.pcp_access_followup from anon, authenticated;
+grant select, insert on public.pcp_access_followup to authenticated;
+create policy "add own followup" on public.pcp_access_followup for insert to authenticated with check (created_by = auth.uid());
+create policy "read own followup" on public.pcp_access_followup for select to authenticated using (created_by = auth.uid());
