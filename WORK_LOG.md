@@ -2,7 +2,7 @@
 
 Every working session with Claude, in one table. Central time. Hours are rounded to the nearest 0.25 per entry. "(approx.)" marks estimates; "Not recorded" means that time wasn't captured (Dec 1 and Dec 4 were long sessions). Some short entries overlap by a few minutes because two requests were handled back to back; each is listed as recorded.
 
-**How this log is kept:** at the end of every session, Claude adds a row here (Date, Start, End, Hours, Summary), updates `WORK_LOG.csv` for Excel, copies the same file to the claude.ai project (`claude/WORK_LOG.md`), and gives Danna the new row in chat, tab-separated, to paste into her spreadsheet. Start = Danna's first message; end = the last change, push or reply.
+**How this log is kept:** at the end of every session, Claude adds a row here (Date, Start, End, Hours, Summary), updates `WORK_LOG.csv` for Excel, copies the same file to the claude.ai project (`claude/WORK_LOG.md`), and gives Danna the new row in chat, tab-separated, to paste into her spreadsheet. Start = Danna's first message; end = the last change, push or reply. Standing instructions: see `START_HERE.md`.
 
 Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 
