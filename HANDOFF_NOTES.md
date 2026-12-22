@@ -123,6 +123,10 @@
 - **Sharing permission REMOVED** from the caregiver screen (Danna will decide the process). Every report is private, so the owner's 7-day refusals and Notices pages show sample data only.
 - Jane completes a partial face sheet ("Dr. Patel", "200 Health Way") from the doctor registry, then Google Places, and saves it back. Sign-up now asks for the doctor's first and last name and the full address.
 
+- **8:45 PM round, insurance card reader:** `cardRead()` sends the card photo to Jane's AI at sign-up, from the setup list, or from the new "Add Mom's 24/7 nurse line" To Do (`a7card` pop-up). Reads plan, plan type, member ID, group, Medicare number, Member Services and nurse line; never overwrites typed answers; shows "Does it match?". Saved in `S.cardInfo`, then the face sheet (`nurseP`, `insPh`). Backup care has no form anymore: nurse line if known, else Member Services, else urgent care first. The nurse line To Do is skipped for Traditional Medicare and Medigap.
+- **Urgent care complaint:** "We're going to urgent care" (or adding an urgent care visit) saves `S.ucEvents`, and for Medicare Advantage or Medicaid plans Jane writes a grievance (`a7Griev()`, screen `planmsg7`) and adds a To Do. The caregiver calls and reads it, copies or prints it, then taps "I told them" (30-day reminder). **Not sent automatically:** needs email or fax. This is the family's own complaint to their own plan, so it doesn't depend on the sharing permission.
+- Tested with made-up AI answers. Still to test: a real card photo.
+
 ## 5. Exact next steps
 
 0. **7-day visit is live.** Danna may send wording changes (edit `a7Script()`); check voice notes and Print / save PDF on the live site.
