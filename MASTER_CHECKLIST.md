@@ -41,7 +41,7 @@
 - [x] **7-day post-hospital visit + clinic refusal report** *(live Dec 21, commit 654edaa)*: wording changes may follow.
 - [ ] **One-tap recorded calls to the doctor's office** (Twilio): call goes through Jane's number, plays a recording notice, and the recording and transcript land in the 7-day report. Attorney item 23 first.
 - [ ] **Refusal records for real:** run `supabase/migrations/20261221_pcp_access_audit.sql` in Supabase, send each report to it, store voice notes in secure storage, add the family-membership check, and set `is_pilot_member` on the account.
-- [ ] **Nurse or doctor review of the backup care page** (built Dec 21): the 911 signs, what urgent care can and can't do, and when to use urgent care (only for something new or worse).
+- [ ] **Nurse or doctor review of the backup care page** (built Dec 21): the pharmacist and Poison Help step, the 24-hour wait for a call back, the 911 signs, what urgent care can and can't do, and when to use urgent care (only for something new or worse).
 - [ ] **Test the insurance card reader** with real cards, front and back *(built Dec 21)*. Anthropic BAA must be signed before real families' cards are read.
 - [ ] **One-tap sending of the urgent care complaint** to the health plan (letter built Dec 21): needs fax or email, each plan's grievance address, and the parent's OK or an Appointment of Representative form on file.
 - [ ] **Decide how families give permission to share refusal reports** (Danna, Dec 21: the "Help fix this for other families" section was removed). Until then no report reaches the owner page. One idea: ask once during sign-up instead of on every report.
