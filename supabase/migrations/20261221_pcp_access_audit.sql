@@ -108,3 +108,20 @@ grant select on public.pcp_access_report to service_role;
 
 -- care_transition_metrics gets a matching flag when that table is created:
 -- alter table public.care_transition_metrics add column pcp_7day_access_failure boolean not null default false;
+
+-- Forced to use urgent care after a clinic couldn't give a 7-day visit (append-only, private to the family).
+create table if not exists public.urgent_care_after_refusal (
+  id                uuid primary key default gen_random_uuid(),
+  created_at        timestamptz not null default now(),
+  created_by        uuid not null default auth.uid(),
+  report_id         uuid references public.pcp_access_audit (id),
+  visit_date        date not null,
+  insurance_carrier text not null,
+  plan_type         text not null
+);
+alter table public.urgent_care_after_refusal enable row level security;
+revoke all on public.urgent_care_after_refusal from anon, authenticated;
+grant select, insert on public.urgent_care_after_refusal to authenticated;
+create policy "add own urgent care" on public.urgent_care_after_refusal for insert to authenticated with check (created_by = auth.uid());
+create policy "read own urgent care" on public.urgent_care_after_refusal for select to authenticated using (created_by = auth.uid());
+-- care_transition_metrics: alter table public.care_transition_metrics add column urgent_care_after_refusal boolean not null default false;
