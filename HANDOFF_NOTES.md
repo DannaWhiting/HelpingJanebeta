@@ -1,6 +1,7 @@
 # Helping Jane — Handoff Notes
 
-**Last updated:** December 21, 2026 (Central time)
+**Last updated:** December 21, 2026, 6:05 PM (Central time)
+**Read `START_HERE.md` first** (standing instructions: keep every note in both GitHub and the claude.ai project, updated every session).
 **Repository:** `DannaWhiting/HelpingJanebeta`, branch `main` (auto-deploys to Vercel: https://helping-jane-vite.vercel.app)
 **Owner:** Danna Whiting (non-technical; keep explanations simple; the app must be easy to use at 2 AM)
 **Master to-do list:** `MASTER_CHECKLIST.md` (launch target Feb 1, 2027)
@@ -90,10 +91,13 @@
 
 ---
 
+## 4b. In the preview, waiting for "push it" (Dec 21, 6:00 PM)
+- **"Who should Jane ask?"** on Ask for Help with Mom (first step of Danna's redesign): Jane suggests 3–4 people who fit the request as tap-to-pick chips (church → faith community and church friends; visit → neighbors and close friends; doctor/appointment → family and close friends who drive; errand → neighbors, then family; respite → family and paid aides; typed requests guessed from their words). "Ask all 4" picks them all. The full list by circle is hidden behind "Show everyone (N)". People who opted out of favors and doctors' offices are never suggested. Code: `jsugKind`, `jsugPeople`, `jsugInner`, `jsugRefresh`, wrapped `helpPeople` / `A.hkind` / `A.ptog`, actions `A.jsugp`, `A.jsugall`, `A.jsugtog`; CSS `.jsugbox`, `.jsugc`. Preview version 1797897702-ffc5.
+
 ## 5. Exact next steps
 
 1. **Danna to test on the live site:** Jane's pronouns when caring for Dad; the fire-extinguisher "Free programs" panel; the safety-check heads-up; the ride pop-up; ER family texts; contacts import.
-2. **Ask for Help with Mom redesign** (Danna, Dec 21: "very busy and somewhat confusing"). Proposal to discuss: one simple question at the top ("What do you need?") with big choices, Jane writes the request, a short "Who to ask" step with suggested people, and all explanations (village, levels, neighbor check) moved behind small "?" buttons or a collapsed "How this works" line. Keep every feature; show one step at a time.
+2. **Ask for Help with Mom redesign** (Danna, Dec 21: "very busy and somewhat confusing"). Step 3 ("Who should Jane ask?") is built in the preview; Danna will decide on the other steps after trying it. Proposal: one simple question at the top ("What do you need?") with big choices, Jane writes the request, a short "Who to ask" step with suggested people, and all explanations (village, levels, neighbor check) moved behind small "?" buttons or a collapsed "How this works" line. Keep every feature; show one step at a time.
 3. **"Both parents' calendar"** tab shows in the preview always (demo) and on the live site only when the family has two parent accounts. No change needed unless Danna wants it hidden in the demo.
 4. Start **Phase 2 (Supabase)** per `MASTER_CHECKLIST.md`: accounts and roles, move `S` data to Postgres with row-level security, unpin the demo date, strip sample data.
 5. Founder decisions still open: final domain, Jane text number type, fax number (see checklist section 0).
