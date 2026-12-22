@@ -110,6 +110,10 @@
 - **Record or Take Notes During the Call** is now on the calling screen (`a7RecBox`, `a7Note`), and stays on the refusal report. One shared note, saved as `pcp.draft`; goes into the refusal record, or into `pcp.callNote` when an appointment is confirmed.
 - **Limit:** a web app can't hear a call made on the same phone. The screen explains the choices (speaker + computer/tablet, the phone's own recorder, or notes). True one-tap call recording needs Twilio: place the call through Jane's number with a recorded notice, and save the recording to the report.
 
+- **8:24 PM round:** "Log Refusal & Open Backup Care" looked dead when no reason was tapped (it only scrolled up to a small note). Now a pop-up (`a7miss`) asks for the missing reason, doctor name or clinic address, then finishes. Reason is required; the rest can be left blank.
+- Report now stores doctor first name, last name, clinic address and NPI; same in the CSV, PDF and SQL file. **NPI lookup:** new `api/npi.js` asks Medicare's free public NPI Registry (no key). Jane shows matches and the caregiver taps the right one; changing the name clears the NPI. The demo family gets a sample match. Not tested against the real registry yet: test on the live site.
+- Backup care is on the report screen too ("How to get backup care", with a skip link), and `backup7` is now 3 numbered steps: nurse line, urgent care, calendar.
+
 ## 5. Exact next steps
 
 0. **7-day visit is live.** Danna may send wording changes (edit `a7Script()`); check voice notes and Print / save PDF on the live site.

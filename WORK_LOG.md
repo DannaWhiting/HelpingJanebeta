@@ -21,8 +21,8 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 8, 2026 | 3 | 0.75 |
 | Dec 16, 2026 | 8 | 2 |
 | Dec 17, 2026 | 17 | 4.25 |
-| Dec 21, 2026 | 13 | 3.25 (incl. approx.) |
-| **Total** | **134** | **39.75 + Dec 1 and Dec 4 not recorded** |
+| Dec 21, 2026 | 14 | 3.5 (incl. approx.) |
+| **Total** | **135** | **40 + Dec 1 and Dec 4 not recorded** |
 
 ## Every entry
 
@@ -162,3 +162,4 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 21, 2026 | 8:03 PM | 8:08 PM | 0.25 | Preview: phone script reworded to get past the front desk, matched to the type of plan (Medicare Advantage 7-business-day rule); "Demo: Mom was just discharged" button on Home. Not pushed yet. |
 | Dec 21, 2026 | 8:08 PM | 8:11 PM | 0.25 | Pushed the 7-day post-hospital visit, clinic refusal report, backup care and refusal export live on your OK (commit 654edaa); Vercel put it live. |
 | Dec 21, 2026 | 8:15 PM | 8:19 PM | 0.25 | Preview: recording and notes now on the 7-day calling screen (carried into the refusal report, or saved with the appointment); removed the "Medicare holds her plan" sentence from the script. Not pushed yet. |
+| Dec 21, 2026 | 8:19 PM | 8:25 PM | 0.25 | Preview: "Log Refusal" button now asks for anything missing in a pop-up, then finishes; doctor first name, last name and clinic address in the report; Jane looks up the doctor NPI; backup care is now 3 clear steps. Not pushed yet. |
