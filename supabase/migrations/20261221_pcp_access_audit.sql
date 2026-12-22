@@ -21,12 +21,12 @@ create table if not exists public.pcp_access_audit (
   hospital_name      text,
   discharge_date     date not null,
   target_date        date not null generated always as (discharge_date + 7) stored,
-  reason             text not null check (reason in ('past_7_days','no_np_pa_telehealth','sent_to_uc_er','plan_or_scheduling')),
+  reasons            text[] not null default '{}' check (reasons <@ array['past_7_days','no_np_pa_telehealth','sent_to_uc_er','plan_or_scheduling','records_first','no_answer','doctor_away','other']),   -- check all that apply
   note               text,            -- free text: never exported
   voice_clips        text[] not null default '{}',
   state              text,
   zip                text,
-  shared_with_hj     boolean not null default false,   -- the caregiver tapped "Yes, share it" for this report
+  shared_with_hj     boolean not null default false,   -- stays false until Danna decides how families give permission
   consent_version    text,
   check (not shared_with_hj or consent_version is not null)
 );
@@ -99,7 +99,7 @@ create or replace view public.pcp_access_report with (security_invoker = true) a
 select insurance_carrier as insurance_plan, plan_type, clinic_name as clinic, clinic_address,
        pcp_first_name as doctor_first_name, pcp_last_name as doctor_last_name, pcp_npi as npi,
        state, to_char(refused_at, 'YYYY-MM') as month,
-       (refused_at::date - discharge_date) as days_after_discharge, reason, is_pilot_member, event_type
+       (refused_at::date - discharge_date) as days_after_discharge, array_to_string(reasons, '; ') as reasons, is_pilot_member, event_type
 from public.pcp_access_audit a
 where shared_with_hj and not exists (select 1 from public.pcp_access_share_stop s where s.report_id = a.id)
 order by insurance_carrier, plan_type, clinic_name, refused_at;
