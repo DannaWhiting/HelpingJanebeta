@@ -114,6 +114,11 @@
 - Report now stores doctor first name, last name, clinic address and NPI; same in the CSV, PDF and SQL file. **NPI lookup:** new `api/npi.js` asks Medicare's free public NPI Registry (no key). Jane shows matches and the caregiver taps the right one; changing the name clears the NPI. The demo family gets a sample match. Not tested against the real registry yet: test on the live site.
 - Backup care is on the report screen too ("How to get backup care", with a skip link), and `backup7` is now 3 numbered steps: nurse line, urgent care, calendar.
 
+- **8:30 PM round, sharing and notices:** the caregiver must tap Yes or No to share each report (`share_consent`, wording version `A7_CONSENT`), and can stop later (`S.pcpShareOff`). Founder ops shows ONLY shared reports: doctor, clinic, plan, reason, state, month, days after discharge. Never name, birthday, member ID, hospital, notes, recordings.
+- **Founder ops → 7-day refusals → Notices to clinics and health plans:** monthly or quarterly, minimum reports (default 3, protects families in small counts), "show me first" or "send automatically" (saved in `S.a7nt`). Letters written by `a7Letter()`; Print, Copy, "I sent this". Plan letters don't name clinics below the minimum. **Automatic sending is NOT built:** needs Supabase (all families' reports), Resend or fax, a scheduled job, and a contact address for each plan and clinic.
+- Doctor lookup now runs when the calling screen opens and fills NPI and address by itself when the match is clear (same phone, or one match with first and last name), with "Not the right doctor" to undo.
+- SQL file adds the sharing permission, a "stop sharing" table, a notices log, and an export view limited to shared reports. Tested locally.
+
 ## 5. Exact next steps
 
 0. **7-day visit is live.** Danna may send wording changes (edit `a7Script()`); check voice notes and Print / save PDF on the live site.
