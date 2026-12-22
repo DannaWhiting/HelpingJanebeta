@@ -2,8 +2,8 @@
 
 *(Project doc `claude/handoff-notes-dec17.md`. Its work log is in `WORK_LOG.md` at the repository root.)*
 
-## Dec 21, round 7 (preview only, version 1797904822-99d1, waiting for "push it")
-- 7-day post-hospital doctor visit, clinic refusal report, backup care, Founder ops refusal report. Full details and the open "Medicare requires" question: `HANDOFF_NOTES.md` section 4c.
+## Dec 21, round 7 (LIVE as of 654edaa)
+- 7-day post-hospital doctor visit, clinic refusal report, backup care, Founder ops refusal report. Full details and the script wording: `HANDOFF_NOTES.md` section 4c.
 
 ## PUSHED Dec 21, 5:39 PM: commit 33b37a1 (Vercel succeeded). Round 5 + full backup is LIVE.
 - Repo has `HANDOFF_NOTES.md` (what was built, architecture, database status, next steps) and `MASTER_CHECKLIST.md` updated with Dec 17–21 work + new action items. No new environment variables.

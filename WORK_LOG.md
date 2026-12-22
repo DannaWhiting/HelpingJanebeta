@@ -21,8 +21,8 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 8, 2026 | 3 | 0.75 |
 | Dec 16, 2026 | 8 | 2 |
 | Dec 17, 2026 | 17 | 4.25 |
-| Dec 21, 2026 | 11 | 2.75 (incl. approx.) |
-| **Total** | **132** | **39.25 + Dec 1 and Dec 4 not recorded** |
+| Dec 21, 2026 | 12 | 3 (incl. approx.) |
+| **Total** | **133** | **39.5 + Dec 1 and Dec 4 not recorded** |
 
 ## Every entry
 
@@ -160,3 +160,4 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 21, 2026 | 7:48 PM | 7:53 PM | 0.25 | Saved the waiting preview code to a safe branch so a new chat can't lose it, added that rule to START_HERE, then pushed "Who should Jane ask?" live on your OK; notes updated in GitHub and the project. |
 | Dec 21, 2026 | 7:52 PM | 8:02 PM | 0.25 | Preview: new 7-day doctor visit after the hospital: To Do item at the top of the list (neon green for pilot members), one-tap Call Doctor's Office with a script, a one-screen "Clinic refused" report with voice note, backup care, and an owners-only refusal report by insurance plan (CSV/PDF). Not pushed yet. |
 | Dec 21, 2026 | 8:03 PM | 8:08 PM | 0.25 | Preview: phone script reworded to get past the front desk, matched to the type of plan (Medicare Advantage 7-business-day rule); "Demo: Mom was just discharged" button on Home. Not pushed yet. |
+| Dec 21, 2026 | 8:08 PM | 8:11 PM | 0.25 | Pushed the 7-day post-hospital visit, clinic refusal report, backup care and refusal export live on your OK (commit 654edaa); Vercel put it live. |

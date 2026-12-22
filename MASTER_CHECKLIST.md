@@ -38,7 +38,7 @@
 - [x] **Free fire-safety programs** panel in the assessment (fire department lookup with phone, Red Cross Sound the Alarm, what to say).
 
 ## New action items from Dec 17–21
-- [ ] **7-day post-hospital visit + clinic refusal report** *(built Dec 21 in the preview, waiting for "push it")*: approve the phone script wording first.
+- [x] **7-day post-hospital visit + clinic refusal report** *(live Dec 21, commit 654edaa)*: wording changes may follow.
 - [ ] **Refusal records for real:** run `supabase/migrations/20261221_pcp_access_audit.sql` in Supabase, send each report to it, store voice notes in secure storage, add the family-membership check, and set `is_pilot_member` on the account.
 - [ ] **Real nurse line and plan phone numbers** from the insurance plan lookup, plus the doctor's NPI from the NPI registry.
 - [ ] **Real "View Mom's Room" heads-up on Mom's device:** push the 10-second "Okay / Not right now" prompt to the Jane tablet/phone app (needs native push + WebRTC, Phase 4), send the "declined" notice to the caregiver as push/text (Twilio).
