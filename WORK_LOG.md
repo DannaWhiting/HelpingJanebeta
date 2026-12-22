@@ -21,8 +21,8 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 8, 2026 | 3 | 0.75 |
 | Dec 16, 2026 | 8 | 2 |
 | Dec 17, 2026 | 17 | 4.25 |
-| Dec 21, 2026 | 8 | 2 (incl. approx.) |
-| **Total** | **129** | **38.5 + Dec 1 and Dec 4 not recorded** |
+| Dec 21, 2026 | 9 | 2.25 (incl. approx.) |
+| **Total** | **130** | **38.75 + Dec 1 and Dec 4 not recorded** |
 
 ## Every entry
 
@@ -157,3 +157,4 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 21, 2026 | 5:33 PM | 5:42 PM | 0.25 | Jane is always "she"; fire extinguisher "Free programs" button explains free fire-department and Red Cross help, finds Mom's fire department with a call button, and gives a script. Full backup to GitHub (commit 33b37a1) with updated master checklist and new HANDOFF_NOTES.md. |
 | Dec 21, 2026 | 5:42 PM | 5:58 PM | 0.25 | Stored every working note (all handoff notes, attorney questions, checklist) in the GitHub repo under docs/notes, synced the master checklist, and combined every hours entry into one work log (WORK_LOG.md + WORK_LOG.csv). |
 | Dec 21, 2026 | 5:59 PM | 6:06 PM | 0.25 | Preview: "Who should Jane ask?" on Ask for Help: Jane suggests 3–4 people who fit the request (neighbors for a visit, church friends for church) as tap-to-pick chips, with the full list behind "Show everyone". Added START_HERE.md with the standing rule to keep every note in both GitHub and the project, updated every session. Not pushed yet. |
+| Dec 21, 2026 | 7:48 PM | 7:53 PM | 0.25 | Saved the waiting preview code to a safe branch so a new chat can't lose it, added that rule to START_HERE, then pushed "Who should Jane ask?" live on your OK; notes updated in GitHub and the project. |
