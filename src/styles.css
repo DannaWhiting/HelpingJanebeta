@@ -3203,3 +3203,8 @@ table.recon label.chk input{flex:none;width:20px;height:20px;margin:0}
 .a7opsc{background:#FBF2DE}.a7opsc .opsh:first-child{margin-top:0}.a7t th{white-space:normal!important;min-width:90px}.a7t td:first-child{min-width:130px}
 .a7demo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 12px;border:2px dashed #b45309;border-radius:14px;background:#fffbeb;color:#7c2d12;font:inherit;font-weight:700;cursor:pointer}.btn.a7home{width:100%;margin-top:12px;white-space:normal}
 .a7how{margin:0 0 10px}.a7how summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline}.a7how p{margin:0 0 6px}.a7how ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.a7wide{margin-top:12px}.a7npi{display:grid;gap:10px;margin-top:12px}.a7npi p{margin:0}.a7why small{display:block;font-weight:400;font-size:15px;color:#4b5563}
+.a7bk ol{margin:8px 0;padding-left:22px;display:grid;gap:8px;font-size:17px}.a7bk .btn.link{padding-left:0;text-align:left;white-space:normal}
+.a7wrap .a7lock{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:17px;color:#1f2937;margin:0}.a7lock .ic{flex:none;margin-top:4px}
+.a7wrap .a7step{display:flex;align-items:center;gap:10px;font-size:22px;margin:12px 0 0}.a7step i{font-style:normal;flex:none;width:36px;height:36px;border-radius:50%;background:#0b5a54;color:#fff;display:grid;place-items:center;font-size:19px}.a7lead{font-size:18px}
+.a7pop{padding-bottom:0}.a7pop form{display:grid;gap:12px}.btn.a7submit[disabled]{background:#e5e7eb!important;color:#4b5563!important}

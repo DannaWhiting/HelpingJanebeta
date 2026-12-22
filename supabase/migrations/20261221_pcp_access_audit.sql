@@ -9,9 +9,11 @@ create table if not exists public.pcp_access_audit (
   family_ref         text not null,
   is_pilot_member    boolean not null default false,
   refused_at         timestamptz not null,
-  pcp_name           text,
+  pcp_first_name     text,
+  pcp_last_name      text,
   pcp_npi            text check (pcp_npi is null or pcp_npi ~ '^\d{10}$'),
   clinic_name        text,
+  clinic_address     text,
   clinic_phone       text,
   insurance_carrier  text not null,
   plan_type          text not null,
@@ -54,10 +56,11 @@ grant select, insert on public.pcp_access_audit to authenticated;
 create policy "add own reports"  on public.pcp_access_audit for insert to authenticated with check (created_by = auth.uid());
 create policy "read own reports" on public.pcp_access_audit for select to authenticated using (created_by = auth.uid());
 
--- Export view, grouped by plan then clinic. Leaves out names, notes, recordings, member IDs, exact dates and full ZIPs.
+-- Export view, grouped by plan then clinic. Leaves out family names, notes, recordings, member IDs, exact dates and full ZIPs.
 -- Server only (service_role, behind the Founder ops sign-in).
 create or replace view public.pcp_access_report with (security_invoker = true) as
-select insurance_carrier as insurance_plan, plan_type, clinic_name as clinic, pcp_name as doctor, pcp_npi as npi,
+select insurance_carrier as insurance_plan, plan_type, clinic_name as clinic, clinic_address,
+       pcp_first_name as doctor_first_name, pcp_last_name as doctor_last_name, pcp_npi as npi,
        state, left(zip, 3) as zip3, extract(year from refused_at)::int as year,
        (refused_at::date - discharge_date) as days_after_discharge, reason, is_pilot_member, event_type
 from public.pcp_access_audit
