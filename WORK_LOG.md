@@ -21,8 +21,8 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 8, 2026 | 3 | 0.75 |
 | Dec 16, 2026 | 8 | 2 |
 | Dec 17, 2026 | 17 | 4.25 |
-| Dec 21, 2026 | 19 | 4.75 (incl. approx.) |
-| **Total** | **140** | **41.25 + Dec 1 and Dec 4 not recorded** |
+| Dec 21, 2026 | 20 | 5 (incl. approx.) |
+| **Total** | **141** | **41.5 + Dec 1 and Dec 4 not recorded** |
 
 ## Every entry
 
@@ -168,3 +168,4 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 21, 2026 | 8:39 PM | 8:46 PM | 0.25 | Preview: Jane reads the insurance card at setup (plan, member ID, Member Services, 24/7 nurse line), with a To Do if the nurse line is missing; if Mom has to use urgent care, Jane writes a complaint to the health plan for the caregiver. Not pushed yet. |
 | Dec 21, 2026 | 8:49 PM | 8:57 PM | 0.25 | Preview: backup care now starts with How is Mom right now; okay = nurse manager, telehealth, then urgent care by the day before the deadline; worse = nurse line now, urgent care today; emergency = 911. Urgent care guide with costs, front desk sheet, simpler complaint steps with a reference number. Not pushed yet. |
 | Dec 21, 2026 | 8:57 PM | 9:01 PM | 0.25 | Preview: backup care now puts the medicine check first (call the pharmacist today, or compare the lists with Jane), moves CVS MinuteClinic ahead of urgent care, and explains what the follow-up visit is for. Not pushed yet. |
+| Dec 21, 2026 | 9:04 PM | 9:09 PM | 0.25 | Preview: urgent care removed from the She is okay path because it does not replace the follow-up visit; new step makes the health plan find a visit (or the hospital case manager for Traditional Medicare); urgent care now shows only when something is new or worse. Not pushed yet. |
