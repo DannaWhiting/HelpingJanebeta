@@ -105,6 +105,11 @@
 - **Demo button** on Home (preview/beta only): "Demo: Mom was just discharged" (`A.a7just`) resets the stay, uses a sample Medicare Advantage plan and opens the just-home pop-up, which now has a "Call Dr. … for the 7-day visit" button.
 - **Limits:** reports stay on the caregiver's device until Supabase; nothing is sent to plans or CMS. Printing is blocked inside the preview (works on the live site). Real urgent care results need the Google Maps key.
 
+## 4d. PREVIEW ONLY, waiting for "push it" (Dec 21, 8:18 PM; code on `preview-pending`)
+- Removed "Medicare holds her plan to that 7-day standard, and I'll need to let the plan know…" from the pushback script (Danna).
+- **Record or Take Notes During the Call** is now on the calling screen (`a7RecBox`, `a7Note`), and stays on the refusal report. One shared note, saved as `pcp.draft`; goes into the refusal record, or into `pcp.callNote` when an appointment is confirmed.
+- **Limit:** a web app can't hear a call made on the same phone. The screen explains the choices (speaker + computer/tablet, the phone's own recorder, or notes). True one-tap call recording needs Twilio: place the call through Jane's number with a recorded notice, and save the recording to the report.
+
 ## 5. Exact next steps
 
 0. **7-day visit is live.** Danna may send wording changes (edit `a7Script()`); check voice notes and Print / save PDF on the live site.
