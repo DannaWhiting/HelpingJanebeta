@@ -127,6 +127,11 @@
 - **Urgent care complaint:** "We're going to urgent care" (or adding an urgent care visit) saves `S.ucEvents`, and for Medicare Advantage or Medicaid plans Jane writes a grievance (`a7Griev()`, screen `planmsg7`) and adds a To Do. The caregiver calls and reads it, copies or prints it, then taps "I told them" (30-day reminder). **Not sent automatically:** needs email or fax. This is the family's own complaint to their own plan, so it doesn't depend on the sharing permission.
 - Tested with made-up AI answers. Still to test: a real card photo.
 
+- **8:55 PM round, backup care rebuilt (`backup7`):** first question "How Is Mom Right Now?" (`pcp.how`). Okay: call back for the nurse or office manager → telehealth → urgent care as the last choice, by the day before the deadline (`a7GoBy`; adds a calendar reminder, and "Get Mom seen by…" stays on the To Do list). New or worse: nurse line now → urgent care today. Emergency: Call 911 + face sheet. 911 signs show on every path.
+- **Urgent care guide:** what it can and can't do, cost by plan type (copays read from the insurance card when printed), and "Show the front desk" (`a7desk`: ID, insurance, allergies, conditions, medicines, discharge summary). Discharge papers aren't needed if Jane has them. If the medicine list hasn't been checked since the hospital, it says to bring every bottle.
+- **CVS MinuteClinic** is offered as a side choice (simple problems; takes many but not all Medicare plans). **Walgreens Virtual Healthcare is left out on purpose:** it doesn't take Medicare (checked Dec 21, 2026).
+- **Complaint page:** calling is the main path, mail or fax second, not regular email; "reference number" explained and saved.
+
 ## 5. Exact next steps
 
 0. **7-day visit is live.** Danna may send wording changes (edit `a7Script()`); check voice notes and Print / save PDF on the live site.
