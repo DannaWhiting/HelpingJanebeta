@@ -72,3 +72,6 @@ Danna + her brother demo'd together (caring for Dad). Fixes:
 
 ### Round 11
 - Journal download (`A.jdl`, `jText()`). Opt-outs honored (`lvOf`, `optOut`, `tilePicker({lv})`, `crisisFam()`, `nearby()`). Do Not Disturb help (`dndBox`, `janeVcf`, placeholder `JANE_NUM` (555) 010-5263; decision: one dedicated number that texts and calls). Text mode (`lv.sms`, `A.hubsms`). Holiday nudge (`holNudge`, `holidayNext`, `S.holSeen`, preview `S.holDemo`).
+
+## Dec 21, 9:20 PM round (preview only)
+- **9:20 PM round (pep talk, Danna's wording):** the backup plan opens on the "okay" path with a pep talk at the top that changes at each step ("This Is Frustrating, Sarah. You're doing everything right, so let's not lose momentum…"). The "something new or worse" and "This is an emergency" buttons sit right under it (this replaces the "How is Mom right now?" question). Pharmacist by name: `S.face.pharmWho`, asked at sign-up (optional) and in step 1; the call button and script use it. "Or go see them" shows the pharmacy address and what to bring. From 8 PM to 9 AM it says the pharmacy may be closed and offers "Find a pharmacy open now" (sample places until the Google Maps key is added). Jane doesn't know the pharmacy's real hours.

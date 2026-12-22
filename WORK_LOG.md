@@ -21,8 +21,8 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 8, 2026 | 3 | 0.75 |
 | Dec 16, 2026 | 8 | 2 |
 | Dec 17, 2026 | 17 | 4.25 |
-| Dec 21, 2026 | 21 | 5.25 (incl. approx.) |
-| **Total** | **142** | **41.75 + Dec 1 and Dec 4 not recorded** |
+| Dec 21, 2026 | 22 | 5.5 (incl. approx.) |
+| **Total** | **143** | **42.0 + Dec 1 and Dec 4 not recorded** |
 
 ## Every entry
 
@@ -170,3 +170,4 @@ Sessions before Nov 28, 2026 aren't dated in any record Claude can reach.
 | Dec 21, 2026 | 8:57 PM | 9:01 PM | 0.25 | Preview: backup care now puts the medicine check first (call the pharmacist today, or compare the lists with Jane), moves CVS MinuteClinic ahead of urgent care, and explains what the follow-up visit is for. Not pushed yet. |
 | Dec 21, 2026 | 9:04 PM | 9:09 PM | 0.25 | Preview: urgent care removed from the She is okay path because it does not replace the follow-up visit; new step makes the health plan find a visit (or the hospital case manager for Traditional Medicare); urgent care now shows only when something is new or worse. Not pushed yet. |
 | Dec 21, 2026 | 9:12 PM | 9:18 PM | 0.25 | Preview: backup plan is now 4 steps: pharmacist right away, a day for the doctor office to call back (with reminder), the health plan (logs whether they helped), then CVS or urgent care if worried. Calling screen says to stay on the line for the nurse manager and gives a voicemail script. Not pushed yet. |
+| Dec 21, 2026 | 9:16 PM | 9:20 PM | 0.25 | Preview: pep talk at the top of the backup plan (changes at each step), with the pharmacist phone number right under it; pharmacist can be saved by name (also at sign-up); go see them in person or call; late at night Jane helps find a pharmacy open now. Not pushed yet. |
